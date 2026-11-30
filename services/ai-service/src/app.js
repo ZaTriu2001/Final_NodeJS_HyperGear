@@ -1,10 +1,12 @@
 import 'dotenv/config';
-import { Product, publicProduct } from '@hypergear/core/models';
+import { Product } from '@hypergear/core/models';
 import { appBase, rateLimit, start } from '@hypergear/core/http';
-import { integer, text, normalize, fail } from '@hypergear/core/validation';
+import { integer, text, fail } from '@hypergear/core/validation';
 import { buildPc } from './builder.js';
 import { generateAnswer } from './gemini.js';
-const app = appBase('ai-service');
+import { installAssistant, legacyChat } from './assistant.js';
+const app = appBase('ai-service', { jsonLimit: '960kb' });
+installAssistant(app);
 app.get('/config', (_req,res)=>res.json({ geminiConfigured: Boolean(process.env.GEMINI_API_KEY), model: process.env.GEMINI_MODEL ?? 'gemini-flash-lite-latest' }));
 app.post('/pc-builder', rateLimit(20), async (req,res)=> {
   const budget = integer(req.body.budget, 'Ngân sách', 1000000, 300000000), purpose = req.body.purpose ?? 'gaming';
@@ -16,10 +18,6 @@ app.post('/pc-builder', rateLimit(20), async (req,res)=> {
 });
 app.post('/chat', rateLimit(30), async (req,res)=> {
   const message = text(req.body.message, 'Câu hỏi', 2, 1000);
-  const products = await Product.find({ active: true }).lean();
-  const words = normalize(message).split(/\s+/).filter(w=>w.length>2);
-  const ranked = products.map(p=>({p,score:words.filter(w=>normalize([p.name,p.category,p.brand,p.shortDescription].join(' ')).includes(w)).length})).sort((a,b)=>b.score-a.score || b.p.sold-a.p.sold);
-  const sources = ranked.slice(0,6).map(({p})=>publicProduct(p));
-  res.json({ answer: await generateAnswer(message, sources), sources, retrieval: 'mongodb-catalog' });
+  res.json(await legacyChat(message));
 });
 start(app, Number(process.env.PORT ?? 3005)).catch(error=>{console.error(error.message);process.exit(1);});

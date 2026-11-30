@@ -2,7 +2,7 @@ import { Link, NavLink } from 'react-router-dom';
 import { useState } from 'react';
 import { useCart, useAuth } from '../state/contexts';
 
-export default function Header() {
+export default function Header({ theme, onTheme, onSearch, onCart }) {
   const { count } = useCart();
   const { user } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -26,12 +26,14 @@ export default function Header() {
               <a className="nav-link" href="/#support" onClick={closeMenu}>Hỗ trợ</a>
             </div>
             <div className="d-flex align-items-center gap-2">
+              <button className="icon-button" aria-label="Tìm kiếm sản phẩm" type="button" onClick={() => { closeMenu(); onSearch(); }}><i className="bi bi-search" /></button>
+              <button className="icon-button" aria-label={theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'} type="button" onClick={onTheme}><i className={theme === 'dark' ? 'bi bi-sun' : 'bi bi-moon-stars'} /></button>
               <Link className="icon-button" to={user ? "/tai-khoan" : "/dang-nhap"} aria-label="Tài khoản" onClick={closeMenu}><i className="bi bi-person" /></Link>
-              <Link className="cart-button" to="/gio-hang" aria-label={`Giỏ hàng có ${count} sản phẩm`} onClick={closeMenu}>
+              <button className="cart-button" type="button" aria-label={`Giỏ hàng có ${count} sản phẩm`} onClick={() => { closeMenu(); onCart(); }}>
                 <i className="bi bi-bag" />
                 <span>Giỏ hàng</span>
                 {count > 0 && <b>{count}</b>}
-              </Link>
+              </button>
             </div>
           </div>
         </nav>

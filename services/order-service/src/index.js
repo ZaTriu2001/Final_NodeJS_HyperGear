@@ -23,16 +23,20 @@ function validateLines(lines) {
   }
   return [...unique.values()];
 }
-async function resolveLines(lines, session = null, strict = false) {
+async function resolveLines(lines, session = null, strict = false, includeArchived = false) {
   const result = [];
   for (const line of lines) {
-    const product = await Product.findOne({ ...(line.productId ? { _id: line.productId } : { slug: line.slug }), active: true }).session(session);
+    const query = line.productId ? { _id: line.productId } : { slug: line.slug };
+    if (!includeArchived) query.active = true;
+    const product = await Product.findOne(query).session(session);
     const variant = product?.variants.find(value => value.sku === line.sku);
     if (!product || !variant) { if (strict) fail(409, 'Một sản phẩm đã ngừng bán. Hãy cập nhật giỏ hàng.'); continue; }
     if (strict && variant.stock < line.quantity) fail(409, product.name + ' không đủ tồn kho.');
     const safeProduct = publicProduct(product);
+    const safeVariant = safeProduct.variants.find(value => value.sku === line.sku);
+    if (!product.active) safeVariant.stock = 0;
     result.push({ key: String(product._id) + ':' + variant.sku, product: safeProduct,
-      variant: safeProduct.variants.find(value => value.sku === line.sku), quantity: line.quantity,
+      variant: safeVariant, quantity: line.quantity,
       ...(strict ? { unitCost: variant.costPrice } : {}) });
   }
   return result;
@@ -42,7 +46,7 @@ async function getCart(userId, session = null) {
   return await Cart.findOne({ userId }).session(session) ?? new Cart({ userId, lines: [], mergeIds: [] });
 }
 async function cartResponse(cart) {
-  const items = await resolveLines(cart.lines);
+  const items = await resolveLines(cart.lines, null, false, true);
   return { items, subtotal: items.reduce((sum, item) => sum + item.variant.price * item.quantity, 0) };
 }
 app.post('/cart/resolve', rateLimit(180), async (request, response) => response.json({ items: await resolveLines(validateLines(request.body.lines)) }));
@@ -74,6 +78,27 @@ app.put('/cart/items', auth, async (request, response) => {
   if (found) found.quantity = line.quantity; else cart.lines.push(...persistedLines([item]));
   if (cart.lines.length > 100) fail(400, 'Giỏ hàng vượt quá 100 dòng.');
   await cart.save(); response.json(await cartResponse(cart));
+});
+app.post('/cart/build', auth, async (request, response) => {
+  const lines = validateLines(request.body.lines);
+  if (!lines.length || lines.length !== request.body.lines.length || lines.length > 8 || lines.some(line => line.quantity !== 1)) fail(400, 'Cấu hình không hợp lệ.');
+  const expected = request.body.lines.map(line => integer(line.price, 'Giá dự kiến', 1, 1000000000));
+  let cart;
+  await mongoose.connection.transaction(async session => {
+    cart = await getCart(request.user._id, session);
+    const selected = await resolveLines(lines, session, true);
+    for (const [index, item] of selected.entries()) {
+      if (item.variant.price !== expected[index]) fail(409, 'Giá cấu hình đã thay đổi. Hãy yêu cầu báo giá lại.');
+      const line = cart.lines.find(line => String(line.productId) === item.product.id && line.sku === item.variant.sku);
+      const quantity = (line?.quantity ?? 0) + 1;
+      if (quantity > 99 || quantity > item.variant.stock) fail(409, 'Giỏ hàng vượt quá tồn kho của ' + item.product.name + '.');
+      if (line) line.quantity = quantity;
+      else cart.lines.push(...persistedLines([item]));
+    }
+    if (cart.lines.length > 100) fail(400, 'Giỏ hàng vượt quá 100 dòng.');
+    await cart.save({ session });
+  });
+  response.json(await cartResponse(cart));
 });
 app.delete('/cart/items/:sku', auth, async (request, response) => {
   const cart = await getCart(request.user._id);

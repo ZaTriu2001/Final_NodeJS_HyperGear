@@ -18,7 +18,7 @@ docker compose up -d --build --wait --wait-timeout 180
 - Admin: admin@gmail.com / HyperGear@2026
 - Customer: customer@gmail.com / Customer@2026
 
-Seed tự chạy: 50 sản phẩm, 11 danh mục, 2 phiên bản/sản phẩm và hai tài khoản demo. Chạy lại seed không ghi đè tài khoản, tồn kho, giá hoặc đơn đã có; metadata PC thiếu được bổ sung. Dữ liệu, thông số PC, giá và hình minh họa phục vụ bài tập, không phải danh mục thương mại đã xác minh. Các cổng chỉ bind loopback. Không dùng tài khoản demo để triển khai công khai. Khi không có JWT_SECRET, Docker tự tạo bí mật trong volume riêng, không dùng chuỗi mặc định công khai.
+Seed mặc định nạp 200 sản phẩm thuộc 11 danh mục, 573 ảnh lưu trong dự án và hai tài khoản demo. Xem danh mục tại `/san-pham`. Các trang chi tiết ghi nguồn và ngày ghi nhận giá. Giá vốn, tồn kho và thanh toán dùng cho demo. Seed giữ tài khoản, giá, tồn kho và đơn đã có. CI dùng `CATALOG_MODE=fixture` để kiểm thử với dữ liệu cố định. Các cổng demo bind loopback. Docker tự tạo JWT secret trong volume riêng nếu biến `JWT_SECRET` chưa cấu hình.
 
 ~~~sh
 docker compose ps
@@ -79,7 +79,7 @@ Browser E2E (cần stack đang chạy ở localhost:8080): chạy `npx playwrigh
 - Dashboard Chart.js: revenue/profit, users/new users/orders/quantity, nhóm năm/quý/tháng/tuần/ngày, khoảng ngày UTC+7, category và best sellers.
 - Bình luận guest/account, sửa/xóa đúng chủ sở hữu; rating một vote/account được sửa; Socket.IO + Redis cập nhật giữa hai catalog replicas.
 - Elasticsearch index đồng bộ thay đổi sản phẩm, ưu tiên khớp đúng rồi mới fuzzy; MongoDB vẫn quyết định giá/tồn/visibility. API báo rõ provider khi fallback.
-- PC Builder: ngân sách cứng, 8 loại linh kiện (hoặc 7 nếu dùng iGPU), kiểm tra socket/RAM/nguồn/kích thước/tản nhiệt; Gemini giải thích từ catalog. Chat RAG lấy ngữ cảnh MongoDB, không phải vector search. Không có key/hết quota thì ghi rõ chỉ dùng rule engine, không giả AI thành công.
+- PC Builder kiểm tra ngân sách, socket, RAM, nguồn, kích thước và tản nhiệt với bộ dữ liệu tương thích dùng trong kiểm thử. Catalog 200 sản phẩm cần bổ sung thông số tương thích trước khi PC Builder có thể đề xuất cấu hình từ dữ liệu mới. Hyper Bot lấy ngữ cảnh từ catalog MongoDB và dùng Gemini để giải thích.
 - Receipt sau thanh toán; confirmation sau admin confirmed; email reset qua RabbitMQ + SMTP.
 - Google OAuth code flow + PKCE/state/nonce và ID token verification đã có. Cần Google client ID/secret để dùng thực tế; chưa được tính là đã nghiệm thu Google.
 
@@ -105,6 +105,6 @@ Không dùng mã/token tự tạo để giả lập Google thành công. Chỉ e
 
 ## Kiến trúc và bàn giao
 
-Xem docs/ARCHITECTURE.md, docs/M3-M4-HANDOFF.md, docs/M3-M4-TEST-REPORT.md và docs/BACKLOG.md. Redis/Elasticsearch/AI là thành phần full stack mặc định, không còn profile bonus. Google OAuth, ảnh/thông số model thực, video và bằng chứng đóng góp hai người cần hoàn tất trước nộp.
+Xem [kiểm thử và đối chiếu 35 tiêu chí](docs/QA-AUDIT-2026-11-27.md), [kiến trúc](docs/ARCHITECTURE.md) và [backlog](docs/BACKLOG.md). Khi demo đang chạy, dùng `node scripts/check-market-catalog.mjs` để kiểm tra 200 trang chi tiết và tất cả ảnh của catalog mặc định.
 
 Nhóm: Trần Gia Triều — 519H0245; Nguyễn Anh Quốc — 523H0086. Deadline và điều kiện 2 commit/tuần không còn dùng làm điều kiện đánh giá tiến độ theo cập nhật của nhóm.

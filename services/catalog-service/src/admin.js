@@ -15,8 +15,10 @@ function productBody(body) {
   const name = text(body.name, 'Tên sản phẩm', 2, 160), brand = text(body.brand, 'Hãng', 1, 80), category = text(body.category, 'Danh mục', 1, 80);
   const slug = text(body.slug, 'Slug', 2, 160); if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) fail(400, 'Slug chỉ gồm chữ thường, số và dấu gạch ngang.');
   if (!Array.isArray(body.description) || body.description.length < 5 || body.description.length > 20) fail(400, 'Cần 5–20 dòng mô tả.');
-  if (!Array.isArray(body.images) || body.images.length < 3 || body.images.length > 10) fail(400, 'Cần 3–10 ảnh.');
-  if (!Array.isArray(body.variants) || body.variants.length < 2 || body.variants.length > 20) fail(400, 'Cần 2–20 phiên bản.');
+  const minimumImages = body.marketUrl ? 1 : 3;
+  const minimumVariants = body.marketUrl ? 1 : 2;
+  if (!Array.isArray(body.images) || body.images.length < minimumImages || body.images.length > 10) fail(400, 'Số ảnh sản phẩm không hợp lệ.');
+  if (!Array.isArray(body.variants) || body.variants.length < minimumVariants || body.variants.length > 20) fail(400, 'Số phiên bản sản phẩm không hợp lệ.');
   const variants = body.variants.map(v => ({ sku: text(v.sku, 'SKU', 2, 80), name: text(v.name, 'Tên phiên bản', 1, 100), price: integer(v.price, 'Giá bán', 1, 1000000000), costPrice: integer(v.costPrice, 'Giá vốn', 0, 1000000000), stock: integer(v.stock, 'Tồn kho', 0, 1000000), image: image(v.image) }));
   if (new Set(variants.map(v => v.sku)).size !== variants.length) fail(400, 'SKU không được trùng trong một sản phẩm.');
   const specs = {}; const input = body.specs ?? {};
@@ -41,11 +43,14 @@ adminRoutes.get('/products', async (req, res) => {
 });
 adminRoutes.get('/products/:id', async (req, res) => { const product = await Product.findById(objectId(req.params.id)); if (!product) fail(404, 'Không tìm thấy sản phẩm.'); res.json(product); });
 for (const method of ['post', 'put']) adminRoutes[method]('/products' + (method === 'put' ? '/:id' : ''), async (req, res) => {
-  const body = productBody(req.body);
+  const id = method === 'put' ? objectId(req.params.id) : null;
+  const existing = id ? await Product.findById(id).select('marketUrl').lean() : null;
+  if (id && !existing) fail(404, 'Không tìm thấy sản phẩm.');
+  const body = productBody({ ...req.body, marketUrl: existing?.marketUrl });
   if (!await Category.exists({ name: body.category, active: true })) fail(400, 'Danh mục không còn hoạt động.');
   let product;
   if (method === 'post') product = await Product.create(body);
-  else { product = await Product.findByIdAndUpdate(objectId(req.params.id), { $set: body }, { returnDocument: 'after', runValidators: true }); if (!product) fail(404, 'Không tìm thấy sản phẩm.'); }
+  else { product = await Product.findByIdAndUpdate(id, { $set: body }, { returnDocument: 'after', runValidators: true }); if (!product) fail(404, 'Không tìm thấy sản phẩm.'); }
   syncSearch().catch(error => console.error('Search resync pending:', error.message)); res.status(method === 'post' ? 201 : 200).json(product);
 });
 adminRoutes.delete('/products/:id', async (req, res) => { const p = await Product.findByIdAndUpdate(objectId(req.params.id), { active: false }, { returnDocument: 'after' }); if (!p) fail(404, 'Không tìm thấy sản phẩm.'); syncSearch().catch(() => {}); res.json({ product: publicProduct(p), message: 'Đã ngừng bán; đơn cũ được giữ nguyên.' }); });

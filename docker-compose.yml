@@ -106,12 +106,18 @@ services:
     <<: *node
     restart: "no"
     command: ["node", "scripts/seed.mjs"]
-    environment: { <<: *service-env }
+    environment:
+      <<: *service-env
+      CATALOG_MODE: ${CATALOG_MODE:-market}
     depends_on:
       secret-init: { condition: service_completed_successfully }
       mongo: { condition: service_healthy }
   mongo:
     image: mongo:8
+    # Temporary TCMalloc/rseq workaround for Docker Desktop kernels >= 6.19.
+    # See https://github.com/docker-library/mongo/discussions/748
+    environment:
+      GLIBC_TUNABLES: "glibc.pthread.rseq=1"
     command: ["mongod", "--replSet", "rs0", "--bind_ip_all"]
     volumes: ["mongo-data:/data/db"]
     healthcheck:

@@ -21,6 +21,8 @@ const variant = new Schema({ sku: String, name: String, price: Number, costPrice
 const productSchema = new Schema({
   name: String, slug: { type: String, unique: true }, brand: String, category: String,
   shortDescription: String, description: [String], images: [String], image: String,
+  marketUrl: String, marketObservedAt: String, marketFeatured: Boolean, marketFeaturedSource: String,
+  marketSpecSource: String, marketRevision: { type: String, select: false },
   rating: { type: Number, default: 0 }, sold: { type: Number, default: 0 }, newArrival: Boolean,
   searchText: String, tags: [String], specs: Schema.Types.Mixed, variants: [variant], active: { type: Boolean, default: true },
 }, { timestamps: true });
@@ -28,6 +30,13 @@ productSchema.index({ category: 1, brand: 1 });
 productSchema.index({ 'variants.sku': 1 }, { unique: true, sparse: true });
 export const Product = model('Product', productSchema);
 export const Category = model('Category', new Schema({ name: { type: String, unique: true }, active: { type: Boolean, default: true } }, { timestamps: true }));
+export const AssistantSession = model('AssistantSession', new Schema({
+  _id: String,
+  expiresAt: { type: Date, expires: 0, required: true },
+  messages: [Schema.Types.Mixed],
+  needs: Schema.Types.Mixed,
+  revision: { type: Number, default: 0 },
+}));
 export const Comment = model('Comment', new Schema({
   productId: { type: Schema.Types.ObjectId, index: true }, userId: Schema.Types.ObjectId,
   guestOwnerHash: { type: String, select: false }, author: String, content: String,
@@ -74,7 +83,7 @@ export function publicUser(user) {
 }
 export function publicProduct(product) {
   const value = product.toObject ? product.toObject() : product;
-  const { searchText, __v, ...rest } = value;
+  const { searchText, marketRevision, __v, ...rest } = value;
   return { ...rest, id: String(value._id), isNew: Boolean(value.newArrival), variants: value.variants.map(({ costPrice, ...variant }) => variant) };
 }
 export function publicOrder(order) {

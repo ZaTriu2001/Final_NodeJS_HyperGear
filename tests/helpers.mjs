@@ -14,7 +14,7 @@ export async function startTestStack(extraEnv = {}) {
   const uri = repl.getUri('hypergear_test');
   const env = { ...process.env, REDIS_URL: process.env.REDIS_URL ?? '', ELASTICSEARCH_URL: process.env.ELASTICSEARCH_URL ?? '', ...extraEnv, MONGODB_URI: uri, JWT_SECRET: randomBytes(48).toString('hex'), PUBLIC_ORIGIN: 'http://localhost:8080', HOST: '127.0.0.1', GOOGLE_CLIENT_ID: '', GOOGLE_CLIENT_SECRET: '', GEMINI_API_KEY: '' };
   const children = []; const urls = {};
-  const seed = spawn(process.execPath, ['scripts/seed.mjs'], { env, stdio: ['ignore', 'pipe', 'pipe'] });
+  const seed = spawn(process.execPath, ['scripts/seed.mjs'], { env: { ...env, CATALOG_MODE: 'fixture' }, stdio: ['ignore', 'pipe', 'pipe'] });
   let seedLog = ''; seed.stderr.on('data', data => { seedLog += data; });
   if ((await once(seed, 'exit'))[0] !== 0) throw new Error(seedLog);
   for (const name of ['auth', 'catalog', 'order', 'ai']) {

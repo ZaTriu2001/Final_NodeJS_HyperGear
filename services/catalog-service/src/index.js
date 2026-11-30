@@ -42,7 +42,7 @@ app.get('/products', async (request, response) => {
   const maxPrice = params.maxPrice ? integer(Number(params.maxPrice), 'Giá đến') : Number.MAX_SAFE_INTEGER;
   if (minPrice > maxPrice) fail(400, 'Giá từ phải nhỏ hơn hoặc bằng giá đến.');
   if (params.minPrice || params.maxPrice) query.variants = { $elemMatch: { price: { $gte: minPrice, $lte: maxPrice } } };
-  const sortMap = { 'name-asc': { name: 1 }, 'name-desc': { name: -1 }, 'price-asc': { minPrice: 1 }, 'price-desc': { minPrice: -1 }, newest: { createdAt: -1 }, bestselling: { sold: -1 } };
+  const sortMap = { 'name-asc': { name: 1 }, 'name-desc': { name: -1 }, 'price-asc': { minPrice: 1 }, 'price-desc': { minPrice: -1 }, newest: { createdAt: -1 }, bestselling: { sold: -1, marketFeatured: -1 } };
   if (params.sort && !sortMap[params.sort]) fail(400, 'Kiểu sắp xếp không hợp lệ.');
   const [result] = await Product.aggregate([
     { $match: query }, { $addFields: { minPrice: { $min: '$variants.price' }, inStock: { $cond: [{ $gt: [{ $sum: '$variants.stock' }, 0] }, 1, 0] } } },

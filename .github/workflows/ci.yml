@@ -29,6 +29,8 @@ jobs:
       - name: Start full Docker stack
         # Also exercise first-run JWT generation without a developer .env file.
         run: docker compose --env-file /dev/null up -d --build --wait --wait-timeout 180
+        env:
+          CATALOG_MODE: fixture
       - name: Verify checkout and SMTP emails
         run: node scripts/smoke.mjs
       - name: Verify admin, realtime, Elasticsearch and PC Builder

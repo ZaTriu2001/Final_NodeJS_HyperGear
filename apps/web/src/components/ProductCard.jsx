@@ -14,6 +14,7 @@ export default function ProductCard({ product }) {
       <Link className="product-image" to={`/san-pham/${product.slug}`}>
         {product.isNew && <span className="tag tag-new">Mới</span>}
         {product.sold > 200 && <span className="tag tag-hot">Bán chạy</span>}
+        {!product.isNew && product.sold <= 200 && product.marketFeatured && <span className="tag tag-hot">Bán chạy tại nhà bán lẻ</span>}
         <img src={product.image} alt={product.name} loading="lazy" />
       </Link>
       <div className="product-body">
