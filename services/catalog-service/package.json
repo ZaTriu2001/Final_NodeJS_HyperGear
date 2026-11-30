@@ -16,7 +16,7 @@
     "dotenv": "latest",
     "express": "latest",
     "helmet": "latest",
-    "mongoose": "latest",
+    "mongoose": "9.13.1",
     "redis": "^5.12.1",
     "socket.io": "^4.8.4"
   }
