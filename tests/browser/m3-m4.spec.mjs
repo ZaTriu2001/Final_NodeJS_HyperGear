@@ -16,6 +16,6 @@ test('admin dashboard, filters and order details work on the real stack',async({
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
 test('PC Builder returns in-budget compatible parts and an honest explanation',async({page},testInfo)=>{
-  await page.goto('/build-pc');await page.getByLabel('Ngân sách (VND)',{exact:true}).fill('25000000');await page.getByRole('button',{name:'Đề xuất cấu hình',exact:true}).click();await expect(page.getByRole('heading',{name:'Cấu hình đề xuất',exact:true})).toBeVisible({timeout:35000});await expect(page.getByText('Nguồn có 30% dự phòng',{exact:true})).toBeVisible();await expect(page.locator('article')).toHaveCount(8);
+  await page.goto('/build-pc');await page.getByLabel('Ngân sách (VND)',{exact:true}).fill('25000000');await page.getByRole('button',{name:'Đề xuất cấu hình',exact:true}).click();await expect(page.getByRole('heading',{name:'Cấu hình đề xuất',exact:true})).toBeVisible({timeout:35000});await expect(page.getByText('Công suất nguồn và đầu cấp GPU đã khai báo',{exact:true})).toBeVisible();await expect(page.locator('article')).toHaveCount(8);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);await page.screenshot({path:testInfo.outputPath('pc-builder.png'),fullPage:true});
 });

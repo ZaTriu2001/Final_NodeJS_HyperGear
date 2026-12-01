@@ -11,6 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@hypergear/core": "*",
     "@vitejs/plugin-react": "latest",
     "bootstrap": "latest",
     "bootstrap-icons": "latest",
@@ -18,7 +19,7 @@
     "react": "latest",
     "react-chartjs-2": "^5.3.1",
     "react-dom": "latest",
-    "react-router-dom": "latest",
+    "react-router-dom": "7.18.5",
     "socket.io-client": "^4.8.4",
     "vite": "^8.3.5"
   },

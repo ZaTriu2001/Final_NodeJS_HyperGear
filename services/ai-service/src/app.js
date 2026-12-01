@@ -2,19 +2,26 @@ import 'dotenv/config';
 import { Product } from '@hypergear/core/models';
 import { appBase, rateLimit, start } from '@hypergear/core/http';
 import { integer, text, fail } from '@hypergear/core/validation';
-import { buildPc } from './builder.js';
+import { MIN_PC_BUDGET, MAX_PC_BUDGET } from '@hypergear/core/pc-budget';
+import { recommendPc } from './builder.js';
 import { generateAnswer } from './gemini.js';
 import { installAssistant, legacyChat } from './assistant.js';
+import { parseBuildNote } from './build-preferences.js';
 const app = appBase('ai-service', { jsonLimit: '960kb' });
 installAssistant(app);
 app.get('/config', (_req,res)=>res.json({ geminiConfigured: Boolean(process.env.GEMINI_API_KEY), model: process.env.GEMINI_MODEL ?? 'gemini-flash-lite-latest' }));
 app.post('/pc-builder', rateLimit(20), async (req,res)=> {
-  const budget = integer(req.body.budget, 'Ngân sách', 1000000, 300000000), purpose = req.body.purpose ?? 'gaming';
-  if (!['gaming','office','creative'].includes(purpose)) fail(400, 'Mục đích không hợp lệ.');
-  const result = buildPc(await Product.find({ active: true, 'specs.role': { $exists: true } }).lean(), budget, purpose);
+  const budget = integer(req.body.budget, 'Ngân sách', MIN_PC_BUDGET, MAX_PC_BUDGET), purpose = req.body.purpose ?? 'gaming';
+  if (!['gaming','office','creative','workstation'].includes(purpose)) fail(400, 'Mục đích không hợp lệ.');
+  const question = req.body.message ? text(req.body.message,'Yêu cầu',1,1000) : '';
+  const { preferences, applied, needsClarification } = parseBuildNote(question);
+  const result = recommendPc(await Product.find({ active: true, 'specs.role': { $exists: true } }).lean(), budget, purpose, preferences);
   result.parts = result.parts.map(p=>({ ...p, variant: (({ costPrice, ...v })=>v)(p.variant) }));
-  const question = req.body.message ? text(req.body.message,'Yêu cầu',1,1000) : 'Giải thích ngắn vì sao bộ PC này phù hợp nhu cầu ' + purpose + ' và ngân sách.';
-  res.json({ ...result, answer: result.available ? await generateAnswer(question, result) : null });
+  const preferenceNotice = needsClarification ? 'Còn yêu cầu chưa thể kiểm chứng tự động. Hỏi Hyper Bot với model, dung lượng hoặc điều kiện cụ thể để làm rõ.' : '';
+  const answer = !result.available ? null : question
+    ? await generateAnswer(question, { ...result, applied, preferenceNotice })
+    : { provider: 'rules', aiAvailable: false, text: 'Cấu hình được chọn theo ngân sách, mục đích, giá và tồn kho catalog.' };
+  res.json({ ...result, applied, preferenceNotice, answer });
 });
 app.post('/chat', rateLimit(30), async (req,res)=> {
   const message = text(req.body.message, 'Câu hỏi', 2, 1000);

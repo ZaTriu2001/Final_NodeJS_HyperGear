@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { marketProducts } from '../packages/core/src/market-products.js';
 
 const base = process.env.SMOKE_BASE_URL ?? 'http://localhost:8080';
 const read = async path => {
@@ -8,12 +9,12 @@ const read = async path => {
 };
 
 const first = await read('/api/catalog/products?page=1');
-assert.equal(first.total, 200);
+assert.equal(first.total, marketProducts.length);
 const pages = await Promise.all(Array.from({ length: first.totalPages - 1 }, (_, i) =>
   read('/api/catalog/products?page=' + (i + 2))));
 const cards = [first, ...pages].flatMap(page => page.items);
-assert.equal(cards.length, 200);
-assert.equal(new Set(cards.map(product => product.slug)).size, 200);
+assert.equal(cards.length, marketProducts.length);
+assert.deepEqual(new Set(cards.map(product => product.slug)), new Set(marketProducts.map(product => product.slug)));
 
 const images = new Set();
 let detailed = 0;

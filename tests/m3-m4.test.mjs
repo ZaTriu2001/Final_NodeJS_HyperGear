@@ -81,6 +81,47 @@ test('PC builder returns a complete compatible in-stock build within budget; imp
   assert.equal((await guest('ai','/pc-builder','POST',{budget:25000000,purpose:'unknown'})).status,400);
   const chat=await guest('ai','/chat','POST',{message:'RAM có chức năng gì?'});assert.equal(chat.status,200);assert(chat.data.sources.length>0);assert.equal(chat.data.answer.aiAvailable,false);
 });
+test('Hyper Bot resolves guest cart SKUs and isolates signed-in shoppers', async () => {
+  const query = 'Kiểm tra linh kiện trong giỏ hàng của tôi có tương thích không?';
+  const line = { productId: product.id, sku: product.variants[0].sku, quantity: 1 };
+  const send = async (shopper, cart, message = query) => {
+    const response = await shopper('ai', '/assistant', 'POST', { message, cart });
+    assert.equal(response.status, 200);
+    return response.data.messages.at(-1);
+  };
+  const guestAnswer = await send(guest, [line]);
+  assert(guestAnswer.text.includes(product.name));
+  assert.equal(guestAnswer.siteLinks[0].path, '/gio-hang');
+  assert.equal(guestAnswer.sources, undefined);
+  const price = await send(guest, [{ ...line, price: 1 }], 'Giỏ hàng của tôi bao nhiêu tiền?');
+  assert(price.text.includes(new Intl.NumberFormat('vi-VN').format(product.variants[0].price)));
+
+  assert.equal((await alice('order', '/cart/items', 'PUT', line)).status, 200);
+  assert((await send(alice, [])).text.includes(product.name));
+  assert.match((await send(bob, [line])).text, /giỏ hàng hiện đang trống/i);
+  assert.match((await send(otherGuest, [])).text, /giỏ hàng hiện đang trống/i);
+});
+test('builder API accepts exact VND limits and cart adds multiple RDIMMs as one configured line', async () => {
+  const quote = budget => guest('ai', '/pc-builder', 'POST', { budget, purpose: 'gaming' });
+  assert.equal((await quote(10_000_000_000)).status, 200);
+  assert.equal((await quote(10_000_000_001)).status, 400);
+  assert.equal((await quote(1)).data.available, false);
+  const arbitrary = await quote(27_456_321);
+  assert.equal(arbitrary.status, 200);
+  assert.equal(arbitrary.data.budget, 27_456_321);
+
+  const ram = await Product.create({ name: 'ECC RDIMM test', slug: 'workstation-rdimm-test', category: 'RAM',
+    specs: { role: 'ram', memoryType: 'DDR5', dimmType: 'RDIMM', capacityGb: 64 },
+    variants: [{ sku: 'ECC-RDIMM-TEST', name: '64 GB', price: 50_000_000, costPrice: 40_000_000, stock: 6 }] });
+  const configured = { productId: ram.id, sku: ram.variants[0].sku, price: 50_000_000, quantity: 4 };
+  const cart = lines => bob('order', '/cart/build', 'POST', { lines });
+  const saved = await cart([configured]);
+  assert.equal(saved.status, 200);
+  assert.equal(saved.data.items.find(item => item.variant.sku === configured.sku).quantity, 4);
+  assert.equal(saved.data.subtotal, 200_000_000);
+  assert.equal((await cart([configured])).status, 409);
+  assert.equal((await bob('order', '/cart')).data.subtotal, 200_000_000);
+});
 test('Elasticsearch is used for keyword search and follows catalog changes', {skip:!process.env.ELASTICSEARCH_URL}, async()=>{
   let result;for(let i=0;i<40;i++){result=await guest('catalog','/products?q=man%20hinh');if(result.data.searchProvider==='elasticsearch'&&result.data.total===8)break;await delay(500);}assert.equal(result.data.searchProvider,'elasticsearch');assert.equal(result.data.total,8);assert(result.data.items.every(p=>p.category==='Màn hình'));
   const original=await Product.findById(product.id).lean();const token='uniquesearchhypergear';

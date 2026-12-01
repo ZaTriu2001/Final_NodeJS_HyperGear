@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: hypergear
+    runtime: node
+    plan: free
+    branch: feature/m3-m4-completion
+    healthCheckPath: /healthz
+    buildCommand: npm ci --include=dev --ignore-scripts --no-audit --no-fund && npm run build
+    startCommand: npm run start:render
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.1
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true

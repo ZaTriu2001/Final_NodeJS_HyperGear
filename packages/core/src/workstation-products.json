@@ -1,0 +1,1119 @@
+[
+  {
+    "name": "AMD Ryzen Threadripper 9960X",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 47999000,
+    "compatibility": {
+      "role": "cpu",
+      "socket": "sTR5",
+      "power": 350,
+      "score": 150,
+      "integratedGraphics": false,
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Nhân / luồng",
+        "24 / 48"
+      ],
+      [
+        "Socket",
+        "sTR5"
+      ],
+      [
+        "TDP",
+        "350 W"
+      ],
+      [
+        "Bộ nhớ",
+        "DDR5 ECC RDIMM"
+      ]
+    ],
+    "specSource": "https://www.amd.com/content/dam/amd/en/documents/partner-hub/threadripper/ryzen-threadripper-pro-9000-series-qrg.pdf",
+    "marketUrl": "https://gland.vn/cpu-amd-ryzen-threadripper-9960x-4.2-ghz-upto-5.4ghz-152mb-24-cores-48-threads-socket-str5/",
+    "slug": "vn-760bc7e27dbf8a",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-760bc7e27dbf8a-1.webp"
+    ],
+    "marketSku": "9960x"
+  },
+  {
+    "name": "AMD Ryzen Threadripper 9970X",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 75999000,
+    "compatibility": {
+      "role": "cpu",
+      "socket": "sTR5",
+      "power": 350,
+      "score": 176,
+      "integratedGraphics": false,
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Nhân / luồng",
+        "32 / 64"
+      ],
+      [
+        "Socket",
+        "sTR5"
+      ],
+      [
+        "TDP",
+        "350 W"
+      ],
+      [
+        "Bộ nhớ",
+        "DDR5 ECC RDIMM"
+      ]
+    ],
+    "specSource": "https://www.amd.com/content/dam/amd/en/documents/partner-hub/threadripper/ryzen-threadripper-pro-9000-series-qrg.pdf",
+    "marketUrl": "https://gland.vn/cpu-amd-ryzen-threadripper-9970x-4.0-ghz-upto-5.4ghz-160mb-32-cores-64-threads-socket-str5/",
+    "slug": "vn-b0040900f55e8d",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-b0040900f55e8d-1.webp"
+    ],
+    "marketSku": "9970x"
+  },
+  {
+    "name": "AMD Ryzen Threadripper 9980X",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 148999000,
+    "compatibility": {
+      "role": "cpu",
+      "socket": "sTR5",
+      "power": 350,
+      "score": 231,
+      "integratedGraphics": false,
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Nhân / luồng",
+        "64 / 128"
+      ],
+      [
+        "Socket",
+        "sTR5"
+      ],
+      [
+        "TDP",
+        "350 W"
+      ],
+      [
+        "Bộ nhớ",
+        "DDR5 ECC RDIMM"
+      ]
+    ],
+    "specSource": "https://www.amd.com/content/dam/amd/en/documents/partner-hub/threadripper/ryzen-threadripper-pro-9000-series-qrg.pdf",
+    "marketUrl": "https://gland.vn/cpu-amd-ryzen-threadripper-9980x-3.2-ghz-upto-5.4ghz-320mb-64-cores-128-threads-socket-str5/",
+    "slug": "vn-62e7affe9b8382",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-62e7affe9b8382-1.webp"
+    ],
+    "marketSku": "9980x"
+  },
+  {
+    "name": "AMD Ryzen Threadripper PRO 9955WX",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 51999000,
+    "compatibility": {
+      "role": "cpu",
+      "socket": "sTR5",
+      "power": 350,
+      "score": 130,
+      "integratedGraphics": false,
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Nhân / luồng",
+        "16 / 32"
+      ],
+      [
+        "Socket",
+        "sTR5"
+      ],
+      [
+        "TDP",
+        "350 W"
+      ],
+      [
+        "Bộ nhớ",
+        "DDR5 ECC RDIMM"
+      ]
+    ],
+    "specSource": "https://www.amd.com/content/dam/amd/en/documents/partner-hub/threadripper/ryzen-threadripper-pro-9000-series-qrg.pdf",
+    "marketUrl": "https://gland.vn/cpu-amd-ryzen-threadripper-pro-9955wx-4.5-ghz-upto-5.4ghz-80mb-16-cores-32-threads-socket-str5/",
+    "slug": "vn-f8d68873d1e3d8",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-f8d68873d1e3d8-1.webp"
+    ],
+    "marketSku": "9955wx"
+  },
+  {
+    "name": "AMD Ryzen Threadripper PRO 9965WX",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 83800000,
+    "compatibility": {
+      "role": "cpu",
+      "socket": "sTR5",
+      "power": 350,
+      "score": 153,
+      "integratedGraphics": false,
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Nhân / luồng",
+        "24 / 48"
+      ],
+      [
+        "Socket",
+        "sTR5"
+      ],
+      [
+        "TDP",
+        "350 W"
+      ],
+      [
+        "Bộ nhớ",
+        "DDR5 ECC RDIMM"
+      ]
+    ],
+    "specSource": "https://www.amd.com/content/dam/amd/en/documents/partner-hub/threadripper/ryzen-threadripper-pro-9000-series-qrg.pdf",
+    "marketUrl": "https://nguyencongpc.vn/cpu-amd-ryzen-threadripper-pro-9965wx-42ghz-up-to-54ghz-24-cores-48-threads-152-mb-cache-pcie-50",
+    "slug": "vn-a667c802f1f710",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-a667c802f1f710-1.webp"
+    ],
+    "marketSku": "9965wx"
+  },
+  {
+    "name": "AMD Ryzen Threadripper PRO 9975WX",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 129999000,
+    "compatibility": {
+      "role": "cpu",
+      "socket": "sTR5",
+      "power": 350,
+      "score": 181,
+      "integratedGraphics": false,
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Nhân / luồng",
+        "32 / 64"
+      ],
+      [
+        "Socket",
+        "sTR5"
+      ],
+      [
+        "TDP",
+        "350 W"
+      ],
+      [
+        "Bộ nhớ",
+        "DDR5 ECC RDIMM"
+      ]
+    ],
+    "specSource": "https://www.amd.com/content/dam/amd/en/documents/partner-hub/threadripper/ryzen-threadripper-pro-9000-series-qrg.pdf",
+    "marketUrl": "https://gland.vn/cpu-amd-ryzen-threadripper-pro-9975wx-4.0-ghz-upto-5.4ghz-160mb-32-cores-64-threads-socket-str5/",
+    "slug": "vn-5ccd69251d15b7",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-5ccd69251d15b7-1.webp"
+    ],
+    "marketSku": "9975wx"
+  },
+  {
+    "name": "AMD Ryzen Threadripper PRO 9985WX",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 245000000,
+    "compatibility": {
+      "role": "cpu",
+      "socket": "sTR5",
+      "power": 350,
+      "score": 239,
+      "integratedGraphics": false,
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Nhân / luồng",
+        "64 / 128"
+      ],
+      [
+        "Socket",
+        "sTR5"
+      ],
+      [
+        "TDP",
+        "350 W"
+      ],
+      [
+        "Bộ nhớ",
+        "DDR5 ECC RDIMM"
+      ]
+    ],
+    "specSource": "https://www.amd.com/content/dam/amd/en/documents/partner-hub/threadripper/ryzen-threadripper-pro-9000-series-qrg.pdf",
+    "marketUrl": "https://nguyencongpc.vn/cpu-amd-ryzen-threadripper-pro-9985wx",
+    "slug": "vn-631b42a90ba8db",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-631b42a90ba8db-1.webp"
+    ],
+    "marketSku": "9985wx"
+  },
+  {
+    "name": "AMD Ryzen Threadripper PRO 9995WX",
+    "brand": "AMD",
+    "category": "CPU",
+    "price": 350000000,
+    "compatibility": {
+      "role": "cpu",
+      "socket": "sTR5",
+      "power": 350,
+      "score": 285,
+      "integratedGraphics": false,
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Nhân / luồng",
+        "96 / 192"
+      ],
+      [
+        "Socket",
+        "sTR5"
+      ],
+      [
+        "TDP",
+        "350 W"
+      ],
+      [
+        "Bộ nhớ",
+        "DDR5 ECC RDIMM"
+      ]
+    ],
+    "specSource": "https://www.amd.com/content/dam/amd/en/documents/partner-hub/threadripper/ryzen-threadripper-pro-9000-series-qrg.pdf",
+    "marketUrl": "https://ynstore.vn/products/cpu-amd-ryzen-threadripper-pro-9995wx-chinh-hang",
+    "slug": "vn-34c47836514a69",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-34c47836514a69-1.webp"
+    ],
+    "marketSku": "9995wx"
+  },
+  {
+    "name": "ASUS Pro WS WRX90E-SAGE SE",
+    "brand": "ASUS",
+    "category": "Mainboard",
+    "price": 35999000,
+    "compatibility": {
+      "role": "mainboard",
+      "socket": "sTR5",
+      "memoryType": "DDR5",
+      "dimmType": "RDIMM",
+      "formFactor": "SSI-EEB",
+      "memorySlots": 8,
+      "maxMemoryGb": 2048,
+      "supportedCpuSlugs": [
+        "vn-f8d68873d1e3d8",
+        "vn-a667c802f1f710",
+        "vn-5ccd69251d15b7",
+        "vn-631b42a90ba8db",
+        "vn-34c47836514a69"
+      ],
+      "storageInterfaces": [
+        "NVMe",
+        "SATA"
+      ],
+      "epsCount": 2,
+      "auxPcieCount": 2,
+      "wifi": false,
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Chipset",
+        "AMD WRX90"
+      ],
+      [
+        "Bộ nhớ",
+        "8 khe DDR5 ECC RDIMM"
+      ],
+      [
+        "Kích thước",
+        "SSI-EEB"
+      ],
+      [
+        "Lưu trữ",
+        "4 khe M.2"
+      ]
+    ],
+    "specSource": "https://www.asus.com/us/motherboards-components/motherboards/workstation/pro-ws-wrx90e-sage-se/techspec/",
+    "marketUrl": "https://gland.vn/mainboard-asus-pro-ws-wrx90e-sage-se/",
+    "slug": "vn-bfd5921b199e3a",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-bfd5921b199e3a-1.webp"
+    ],
+    "marketSku": "wrx90e"
+  },
+  {
+    "name": "ASUS Pro WS TRX50-SAGE WIFI",
+    "brand": "ASUS",
+    "category": "Mainboard",
+    "price": 24550000,
+    "compatibility": {
+      "role": "mainboard",
+      "socket": "sTR5",
+      "memoryType": "DDR5",
+      "dimmType": "RDIMM",
+      "formFactor": "SSI-CEB",
+      "memorySlots": 4,
+      "maxMemoryGb": 1024,
+      "supportedCpuSlugs": [
+        "vn-760bc7e27dbf8a",
+        "vn-b0040900f55e8d",
+        "vn-62e7affe9b8382",
+        "vn-f8d68873d1e3d8",
+        "vn-a667c802f1f710",
+        "vn-5ccd69251d15b7",
+        "vn-631b42a90ba8db",
+        "vn-34c47836514a69"
+      ],
+      "storageInterfaces": [
+        "NVMe",
+        "SATA"
+      ],
+      "epsCount": 2,
+      "auxPcieCount": 2,
+      "wifi": true,
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Chipset",
+        "AMD TRX50"
+      ],
+      [
+        "Bộ nhớ",
+        "4 khe DDR5 ECC RDIMM"
+      ],
+      [
+        "Kích thước",
+        "SSI-CEB"
+      ],
+      [
+        "Mạng",
+        "Wi-Fi và Ethernet"
+      ]
+    ],
+    "specSource": "https://www.asus.com/us/motherboards-components/motherboards/workstation/pro-ws-trx50-sage-wifi/helpdesk_qvl_cpu?model2Name=Pro-WS-TRX50-SAGE-WIFI",
+    "marketUrl": "https://khoavang.vn/mainboard-amd-asus-pro-ws-trx50-sage-wifi-p5750.html",
+    "slug": "vn-4ec7645f4a91b3",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-4ec7645f4a91b3-1.webp"
+    ],
+    "marketSku": "trx50"
+  },
+  {
+    "name": "Kingston Server Premier 32 GB DDR5-6400 ECC RDIMM (KSM64R52BD8-32HA)",
+    "brand": "Kingston",
+    "category": "RAM",
+    "price": 39810000,
+    "compatibility": {
+      "role": "ram",
+      "memoryType": "DDR5",
+      "dimmType": "RDIMM",
+      "capacityGb": 32,
+      "modules": 1,
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Dung lượng",
+        "32 GB / thanh"
+      ],
+      [
+        "Chuẩn",
+        "DDR5 ECC RDIMM"
+      ],
+      [
+        "Tốc độ danh định",
+        "6400 MT/s"
+      ],
+      [
+        "Mã hãng",
+        "KSM64R52BD8-32HA"
+      ]
+    ],
+    "specSource": "https://www.kingston.com/datasheets/KSM64R52BD8-32HA.pdf",
+    "marketUrl": "https://pv-vietnam.vn/products/server-ddr5-32gb-6400-kingston-ksm64r52bd8-32ha-rdimm-ecc",
+    "slug": "vn-6024fe4e3875ad",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-6024fe4e3875ad-1.webp"
+    ],
+    "marketSku": "ksm64r52bd8-32ha"
+  },
+  {
+    "name": "Kingston Server Premier 32 GB DDR5-5600 ECC RDIMM (KSM56R46BD8-32HA)",
+    "brand": "Kingston",
+    "category": "RAM",
+    "price": 39192000,
+    "compatibility": {
+      "role": "ram",
+      "memoryType": "DDR5",
+      "dimmType": "RDIMM",
+      "capacityGb": 32,
+      "modules": 1,
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Dung lượng",
+        "32 GB / thanh"
+      ],
+      [
+        "Chuẩn",
+        "DDR5 ECC RDIMM"
+      ],
+      [
+        "Tốc độ danh định",
+        "5600 MT/s"
+      ],
+      [
+        "Mã hãng",
+        "KSM56R46BD8-32HA"
+      ]
+    ],
+    "specSource": "https://www.kingston.com/datasheets/KSM56R46BD8-32HA.pdf",
+    "marketUrl": "https://pv-vietnam.vn/products/server-ddr5-32gb-5600-kingston-ksm56r46bd8-32ha-rdimm-ecc",
+    "slug": "vn-ebc422bab9b116",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-ebc422bab9b116-1.webp"
+    ],
+    "marketSku": "ksm56r46bd8-32ha"
+  },
+  {
+    "name": "Kingston Server Premier 64 GB DDR5-6400 ECC RDIMM (KSM64R52BD4-64HA)",
+    "brand": "Kingston",
+    "category": "RAM",
+    "price": 85542000,
+    "compatibility": {
+      "role": "ram",
+      "memoryType": "DDR5",
+      "dimmType": "RDIMM",
+      "capacityGb": 64,
+      "modules": 1,
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Dung lượng",
+        "64 GB / thanh"
+      ],
+      [
+        "Chuẩn",
+        "DDR5 ECC RDIMM"
+      ],
+      [
+        "Tốc độ danh định",
+        "6400 MT/s"
+      ],
+      [
+        "Mã hãng",
+        "KSM64R52BD4-64HA"
+      ]
+    ],
+    "specSource": "https://www.kingston.com/datasheets/KSM64R52BD4-64HA.pdf",
+    "marketUrl": "https://pv-vietnam.vn/products/server-ddr5-64gb-6400-kingston-ksm64r52bd4-64ha-rdimm-ecc",
+    "slug": "vn-0c8fa7b6744d5e",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-0c8fa7b6744d5e-1.webp"
+    ],
+    "marketSku": "ksm64r52bd4-64ha"
+  },
+  {
+    "name": "Kingston Server Premier 64 GB DDR5-5600 ECC RDIMM (KSM56R46BD4-64HA)",
+    "brand": "Kingston",
+    "category": "RAM",
+    "price": 84512000,
+    "compatibility": {
+      "role": "ram",
+      "memoryType": "DDR5",
+      "dimmType": "RDIMM",
+      "capacityGb": 64,
+      "modules": 1,
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Dung lượng",
+        "64 GB / thanh"
+      ],
+      [
+        "Chuẩn",
+        "DDR5 ECC RDIMM"
+      ],
+      [
+        "Tốc độ danh định",
+        "5600 MT/s"
+      ],
+      [
+        "Mã hãng",
+        "KSM56R46BD4-64HA"
+      ]
+    ],
+    "specSource": "https://www.kingston.com/datasheets/KSM56R46BD4-64HA.pdf",
+    "marketUrl": "https://pv-vietnam.vn/products/server-ddr5-64gb-5600-kingston-ksm56r46bd4-64ha-rdimm-ecc",
+    "slug": "vn-0ff21e74b5a641",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-0ff21e74b5a641-1.webp"
+    ],
+    "marketSku": "ksm56r46bd4-64ha"
+  },
+  {
+    "name": "Kingston Server Premier 64 GB DDR5-5600 ECC RDIMM (KSM56R46BD4-64MH)",
+    "brand": "Kingston",
+    "category": "RAM",
+    "price": 79516000,
+    "compatibility": {
+      "role": "ram",
+      "memoryType": "DDR5",
+      "dimmType": "RDIMM",
+      "capacityGb": 64,
+      "modules": 1,
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Dung lượng",
+        "64 GB / thanh"
+      ],
+      [
+        "Chuẩn",
+        "DDR5 ECC RDIMM"
+      ],
+      [
+        "Tốc độ danh định",
+        "5600 MT/s"
+      ],
+      [
+        "Mã hãng",
+        "KSM56R46BD4-64MH"
+      ]
+    ],
+    "specSource": "https://www.kingston.com/datasheets/KSM56R46BD4-64MH.pdf",
+    "marketUrl": "https://pv-vietnam.vn/products/server-ddr5-64gb-5600-kingston-ksm56r46bd4-64mh-rdimm-ecc",
+    "slug": "vn-8995791561064c",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-8995791561064c-1.webp"
+    ],
+    "marketSku": "ksm56r46bd4-64mh"
+  },
+  {
+    "name": "Kingston Server Premier 96 GB DDR5-6400 ECC RDIMM (KSM64R52BD4-96MC)",
+    "brand": "Kingston",
+    "category": "RAM",
+    "price": 128338000,
+    "compatibility": {
+      "role": "ram",
+      "memoryType": "DDR5",
+      "dimmType": "RDIMM",
+      "capacityGb": 96,
+      "modules": 1,
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Dung lượng",
+        "96 GB / thanh"
+      ],
+      [
+        "Chuẩn",
+        "DDR5 ECC RDIMM"
+      ],
+      [
+        "Tốc độ danh định",
+        "6400 MT/s"
+      ],
+      [
+        "Mã hãng",
+        "KSM64R52BD4-96MC"
+      ]
+    ],
+    "specSource": "https://www.kingston.com/datasheets/KSM64R52BD4-96MC.pdf",
+    "marketUrl": "https://pv-vietnam.vn/products/server-ddr5-96gb-6400-kingston-ksm64r52bd4-96mc-rdimm-ecc",
+    "slug": "vn-093d0b9e99b9ce",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-093d0b9e99b9ce-1.webp"
+    ],
+    "marketSku": "ksm64r52bd4-96mc"
+  },
+  {
+    "name": "Kingston Server Premier 96 GB DDR5-5600 ECC RDIMM (KSM56R46BD4PMI-96MBI)",
+    "brand": "Kingston",
+    "category": "RAM",
+    "price": 123085000,
+    "compatibility": {
+      "role": "ram",
+      "memoryType": "DDR5",
+      "dimmType": "RDIMM",
+      "capacityGb": 96,
+      "modules": 1,
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Dung lượng",
+        "96 GB / thanh"
+      ],
+      [
+        "Chuẩn",
+        "DDR5 ECC RDIMM"
+      ],
+      [
+        "Tốc độ danh định",
+        "5600 MT/s"
+      ],
+      [
+        "Mã hãng",
+        "KSM56R46BD4PMI-96MBI"
+      ]
+    ],
+    "specSource": "https://www.kingston.com/datasheets/KSM56R46BD4PMI-96MBI.pdf",
+    "marketUrl": "https://pv-vietnam.vn/products/server-ddr5-96gb-5600-kingston-ksm56r46bd4pmi-96mbi-rdimm-ecc",
+    "slug": "vn-189e1913a708f1",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-189e1913a708f1-1.webp"
+    ],
+    "marketSku": "ksm56r46bd4pmi-96mbi"
+  },
+  {
+    "name": "Leadtek NVIDIA RTX PRO 4000 Blackwell 24 GB",
+    "brand": "Leadtek",
+    "category": "GPU",
+    "price": 98469000,
+    "compatibility": {
+      "role": "gpu",
+      "power": 140,
+      "lengthMm": 241.3,
+      "slots": 1,
+      "vramGb": 24,
+      "score": 112,
+      "connector": "12v2x6",
+      "workstation": true
+    },
+    "facts": [
+      [
+        "VRAM",
+        "24 GB GDDR7 ECC"
+      ],
+      [
+        "Công suất GPU",
+        "140 W"
+      ],
+      [
+        "Đầu cấp nguồn",
+        "PCIe CEM5 16-pin"
+      ],
+      [
+        "Kết nối",
+        "PCIe 5.0 ×16"
+      ]
+    ],
+    "specSource": "https://www.leadtek.com/eng/products/workstation_graphics%282%29/NVIDIA_RTX_PRO___RTX_%E4%B8%AD%E7%AB%AF%E7%B3%BB%E5%88%97%2865%29",
+    "marketUrl": "https://xuepc.vn/card-man-hinh-nvidia-rtx-pro-4000-24gb-leadtek",
+    "slug": "vn-aa33be044c292f",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-aa33be044c292f-1.webp"
+    ],
+    "marketSku": "pro-4000"
+  },
+  {
+    "name": "Leadtek NVIDIA RTX PRO 4500 Blackwell 32 GB",
+    "brand": "Leadtek",
+    "category": "GPU",
+    "price": 119999000,
+    "compatibility": {
+      "role": "gpu",
+      "power": 200,
+      "lengthMm": 266.7,
+      "slots": 2,
+      "vramGb": 32,
+      "score": 134,
+      "connector": "12v2x6",
+      "workstation": true
+    },
+    "facts": [
+      [
+        "VRAM",
+        "32 GB GDDR7 ECC"
+      ],
+      [
+        "Công suất GPU",
+        "200 W"
+      ],
+      [
+        "Đầu cấp nguồn",
+        "PCIe CEM5 16-pin"
+      ],
+      [
+        "Kết nối",
+        "PCIe 5.0 ×16"
+      ]
+    ],
+    "specSource": "https://www.leadtek.com/eng/products/workstation_graphics%282%29/NVIDIA_RTX_PRO___RTX_%E4%B8%AD%E7%AB%AF%E7%B3%BB%E5%88%97%2865%29",
+    "marketUrl": "https://www.phucanh.vn/card-man-hinh.html?chip-do-hoa=NVIDIA-RTX-PRO-6000-Blackwell%2CNVIDIA-RTX-PRO-4500-Blackwell",
+    "slug": "vn-d8f6c44323fba2",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-d8f6c44323fba2-1.webp"
+    ],
+    "marketSku": "pro-4500"
+  },
+  {
+    "name": "Leadtek NVIDIA RTX PRO 5000 Blackwell 48 GB",
+    "brand": "Leadtek",
+    "category": "GPU",
+    "price": 245000000,
+    "compatibility": {
+      "role": "gpu",
+      "power": 300,
+      "lengthMm": 266.7,
+      "slots": 2,
+      "vramGb": 48,
+      "score": 161,
+      "connector": "12v2x6",
+      "workstation": true
+    },
+    "facts": [
+      [
+        "VRAM",
+        "48 GB GDDR7 ECC"
+      ],
+      [
+        "Công suất GPU",
+        "300 W"
+      ],
+      [
+        "Đầu cấp nguồn",
+        "PCIe CEM5 16-pin"
+      ],
+      [
+        "Kết nối",
+        "PCIe 5.0 ×16"
+      ]
+    ],
+    "specSource": "https://www.leadtek.com/eng/products/workstation_graphics%282%29/NVIDIA_RTX_PRO___RTX_%E4%B8%AD%E7%AB%AF%E7%B3%BB%E5%88%97%2865%29",
+    "marketUrl": "https://nguyencongpc.vn/card-man-hinh-nvidia-rtx-pro-5000-blackwell-48gb",
+    "slug": "vn-c28bcffeedeaae",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-c28bcffeedeaae-1.webp"
+    ],
+    "marketSku": "pro-5000"
+  },
+  {
+    "name": "Leadtek NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition 96 GB",
+    "brand": "Leadtek",
+    "category": "GPU",
+    "price": 499900000,
+    "compatibility": {
+      "role": "gpu",
+      "power": 300,
+      "lengthMm": 305,
+      "slots": 2,
+      "vramGb": 96,
+      "score": 177,
+      "connector": "12v2x6",
+      "workstation": true
+    },
+    "facts": [
+      [
+        "VRAM",
+        "96 GB GDDR7 ECC"
+      ],
+      [
+        "Công suất GPU",
+        "300 W"
+      ],
+      [
+        "Đầu cấp nguồn",
+        "PCIe CEM5 16-pin"
+      ],
+      [
+        "Kết nối",
+        "PCIe 5.0 ×16"
+      ]
+    ],
+    "specSource": "https://www.leadtek.com/eng/products/workstation_graphics%282%29/NVIDIA_RTX_PRO___RTX_%E4%B8%AD%E7%AB%AF%E7%B3%BB%E5%88%97%2865%29",
+    "marketUrl": "https://nguyencongpc.vn/card-man-hinh-nvidia-rtx-pro-6000-blackwell-max-q-workstation-edition",
+    "slug": "vn-88ac11320cf901",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-88ac11320cf901-1.webp"
+    ],
+    "marketSku": "pro-6000-blackwell-max-q"
+  },
+  {
+    "name": "Leadtek NVIDIA RTX PRO 6000 Blackwell Workstation Edition 96 GB",
+    "brand": "Leadtek",
+    "category": "GPU",
+    "price": 434999000,
+    "compatibility": {
+      "role": "gpu",
+      "power": 600,
+      "lengthMm": 304.8,
+      "slots": 2,
+      "vramGb": 96,
+      "score": 195,
+      "connector": "12v2x6",
+      "workstation": true
+    },
+    "facts": [
+      [
+        "VRAM",
+        "96 GB GDDR7 ECC"
+      ],
+      [
+        "Công suất GPU",
+        "600 W"
+      ],
+      [
+        "Đầu cấp nguồn",
+        "PCIe CEM5 16-pin"
+      ],
+      [
+        "Kết nối",
+        "PCIe 5.0 ×16"
+      ]
+    ],
+    "specSource": "https://www.leadtek.com/eng/products/workstation_graphics%282%29/NVIDIA_RTX_PRO___RTX_%E4%B8%AD%E7%AB%AF%E7%B3%BB%E5%88%97%2865%29",
+    "marketUrl": "https://www.phucanh.vn/card-man-hinh.html?chip-do-hoa=NVIDIA-RTX-PRO-6000-Blackwell%2CNVIDIA-RTX-PRO-4500-Blackwell",
+    "slug": "vn-8d520ac1d1b028",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-8d520ac1d1b028-1.webp"
+    ],
+    "marketSku": "pro-6000"
+  },
+  {
+    "name": "Fractal Design Define 7 XL Black TG Dark Tint",
+    "brand": "Fractal Design",
+    "category": "Case",
+    "price": 6990000,
+    "compatibility": {
+      "role": "case",
+      "formFactors": [
+        "SSI-EEB",
+        "SSI-CEB",
+        "E-ATX",
+        "ATX",
+        "mATX",
+        "Mini-ITX"
+      ],
+      "maxGpuLengthMm": 340,
+      "maxCoolerHeightMm": 185,
+      "maxPsuLengthMm": 250,
+      "fullTower": true,
+      "expansionSlots": 9,
+      "color": "den",
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Loại vỏ",
+        "Full Tower"
+      ],
+      [
+        "Bo mạch",
+        "SSI-EEB, SSI-CEB và ATX"
+      ],
+      [
+        "Tản nhiệt khí tối đa",
+        "185 mm"
+      ],
+      [
+        "Nguồn ATX tối đa",
+        "250 mm"
+      ]
+    ],
+    "specSource": "https://www.fractal-design.com/products/cases/define/define-7-xl/",
+    "marketUrl": "https://nguyencongpc.vn/vo-case-fractal-design-define-7-xl-full-tower-san-3-fan-dynamic-x2-gp-14-black-tg-dark-tint-fd-c-def7x-03",
+    "slug": "vn-b4c1abe30794ee",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-b4c1abe30794ee-1.webp"
+    ],
+    "marketSku": "define-7-xl"
+  },
+  {
+    "name": "Fractal Design Define 7 XL Black Solid",
+    "brand": "Fractal Design",
+    "category": "Case",
+    "price": 6990000,
+    "compatibility": {
+      "role": "case",
+      "formFactors": [
+        "SSI-EEB",
+        "SSI-CEB",
+        "E-ATX",
+        "ATX",
+        "mATX",
+        "Mini-ITX"
+      ],
+      "maxGpuLengthMm": 340,
+      "maxCoolerHeightMm": 185,
+      "maxPsuLengthMm": 250,
+      "fullTower": true,
+      "expansionSlots": 9,
+      "color": "den",
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Loại vỏ",
+        "Full Tower"
+      ],
+      [
+        "Bo mạch",
+        "SSI-EEB, SSI-CEB và ATX"
+      ],
+      [
+        "Tản nhiệt khí tối đa",
+        "185 mm"
+      ],
+      [
+        "Nguồn ATX tối đa",
+        "250 mm"
+      ]
+    ],
+    "specSource": "https://www.fractal-design.com/products/cases/define/define-7-xl/",
+    "marketUrl": "https://laptopworld.vn/vo-case-fractal-design-define-7-xl-black-solid-fd-c-def7x-01",
+    "slug": "vn-06d36ee287af5b",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-06d36ee287af5b-1.webp"
+    ],
+    "marketSku": "define-solid"
+  },
+  {
+    "name": "Corsair HX1500i 2025 1500 W ATX 3.1",
+    "brand": "Corsair",
+    "category": "Nguồn",
+    "price": 7990000,
+    "compatibility": {
+      "role": "psu",
+      "wattage": 1500,
+      "lengthMm": 200,
+      "epsCount": 2,
+      "pcie8Count": 3,
+      "connectors": [
+        "pcie8",
+        "12v2x6"
+      ],
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Công suất",
+        "1500 W"
+      ],
+      [
+        "Chuẩn",
+        "ATX 3.1"
+      ],
+      [
+        "Cáp CPU",
+        "2 EPS 8-pin"
+      ],
+      [
+        "Cáp GPU",
+        "12V-2x6"
+      ]
+    ],
+    "specSource": "https://www.corsair.com/ww/en/p/psu/cp-9020309-na/hx1500i-fully-modular-ultra-low-noise-platinum-atx-1500-watt-pc-power-supply-cp-9020309-na",
+    "marketUrl": "https://www.tnc.com.vn/nguon-corsair-hx1500i-2025-atx-3.1-pcie-5.1-full-modular.html",
+    "slug": "vn-2abb611887419f",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-2abb611887419f-1.webp"
+    ],
+    "marketSku": "hx1500i"
+  },
+  {
+    "name": "Noctua NH-U14S TR5-SP6",
+    "brand": "Noctua",
+    "category": "Tản nhiệt",
+    "price": 4290000,
+    "compatibility": {
+      "role": "cooler",
+      "cooling": "air",
+      "sockets": [
+        "sTR5",
+        "SP6"
+      ],
+      "heightMm": 165,
+      "supportedCpuSlugs": [
+        "vn-760bc7e27dbf8a",
+        "vn-b0040900f55e8d",
+        "vn-62e7affe9b8382",
+        "vn-f8d68873d1e3d8",
+        "vn-a667c802f1f710",
+        "vn-5ccd69251d15b7",
+        "vn-631b42a90ba8db",
+        "vn-34c47836514a69"
+      ],
+      "workstation": true
+    },
+    "facts": [
+      [
+        "Socket",
+        "AMD sTR5 / SP6"
+      ],
+      [
+        "Chiều cao",
+        "165 mm"
+      ],
+      [
+        "Quạt",
+        "2 × NF-A15 140 mm"
+      ]
+    ],
+    "specSource": "https://www.noctua.at/en/products/nh-u14s-tr5-sp6/compatibility/cpus?socketId=39&vendorId=2",
+    "marketUrl": "https://nguyencongpc.vn/tan-nhiet-khi-noctua-nh-u14s-1",
+    "slug": "vn-12a0f2463f638b",
+    "observedAt": "2026-12-01",
+    "images": [
+      "/products/market/vn-12a0f2463f638b-1.webp"
+    ],
+    "marketSku": "u14s"
+  }
+]

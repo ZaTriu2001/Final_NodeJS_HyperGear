@@ -31,10 +31,14 @@ for (const product of catalog) {
 if (!fixtures) {
   await Product.updateMany({ slug: { $in: demoCatalog.map(product => product.slug) }, active: true }, { $set: { active: false } });
 }
-for (const [email, password, role, fullName] of [
+const demoAccounts = [
   ['admin@gmail.com', process.env.ADMIN_PASSWORD ?? 'HyperGear@2026', 'admin', 'HyperGear Admin'],
   ['customer@gmail.com', process.env.CUSTOMER_PASSWORD ?? 'Customer@2026', 'customer', 'Khách hàng Demo'],
-]) {
+];
+const hostedAdmin = process.env.HOSTED_ADMIN_EMAIL?.trim().toLowerCase();
+const hostedPassword = process.env.HOSTED_ADMIN_PASSWORD;
+const hostedAccounts = hostedAdmin && hostedPassword ? [[hostedAdmin, hostedPassword, 'admin', 'HyperGear Admin']] : [];
+for (const [email, password, role, fullName] of process.env.HYPERGEAR_HOSTED === '1' ? hostedAccounts : demoAccounts) {
   const passwordHash = await bcrypt.hash(password, 12);
   await User.updateOne({ email }, { $setOnInsert: { email, passwordHash, role, fullName, phone: '0901234567', status: 'active', loyaltyPoints: 0,
     addresses: [{ recipient: fullName, phone: '0901234567', street: '123 Đường Demo', ward: 'Phường Demo', province: 'Hồ Chí Minh', isDefault: true, note: '' }] } }, { upsert: true });

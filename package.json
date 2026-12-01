@@ -19,6 +19,7 @@
     "docker:down": "docker compose down",
     "seed": "node scripts/seed.mjs",
     "test:integration": "node --test --test-concurrency=1 tests/integration.test.mjs",
+    "start:render": "node scripts/render-start.mjs",
     "demo:local": "node scripts/local-demo.mjs",
     "demo:setup": "node scripts/setup.mjs",
     "test:messaging": "node --test tests/messaging.test.mjs",

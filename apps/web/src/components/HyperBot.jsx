@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { api, formatVnd } from '../lib/api';
 import { useAuth, useCart } from '../state/contexts';
+import { cartLine } from '../state/cart-utils';
+import BuildAlternatives from './BuildAlternatives';
 
-const samples = ['Build thùng PC 25 triệu để chơi game nặng và dùng AI Agent', 'So sánh RTX 4060 và RTX 4070 SUPER', 'Giải thích cách chọn RAM cho PC'];
+const samples = ['Kiểm tra tương thích các linh kiện trong giỏ hàng', 'Build thùng PC 25 triệu để chơi game và dùng AI Agent', 'Cách dùng điểm loyalty khi thanh toán?'];
 const welcomeKey = 'hypergear-bot-greeting';
 
 async function preparePhoto(file) {
@@ -50,7 +52,7 @@ function PlanCards({ plans }) {
       {plans.map((item, index) => <button type="button" key={item.label} aria-pressed={selected === index} onClick={() => { setSelected(index); setConfirm(-1); setResult(''); }}>{item.label}</button>)}
     </div>
     <p><strong>{formatVnd(plan.total)}</strong> · Còn {formatVnd(plan.remaining)}</p>
-    <ul>{plan.parts.map(part => <li key={part.sku}><Link to={'/san-pham/' + part.slug}>{part.name}</Link><span>{formatVnd(part.price)}</span></li>)}</ul>
+    <ul>{plan.parts.map(part => <li key={part.sku}><Link to={'/san-pham/' + part.slug}>{part.name}</Link><span>{part.quantity > 1 && <>{part.quantity} × </>}{formatVnd(part.price)}</span></li>)}</ul>
     <small>{plan.warning}</small>
     <div className="bot-chips mt-2">
       {confirm === selected ? <><button type="button" disabled={busy} onClick={add}>Xác nhận thêm cả bộ</button><button type="button" onClick={() => setConfirm(-1)}>Hủy</button></> :
@@ -63,6 +65,7 @@ function PlanCards({ plans }) {
 export default function HyperBot({ visible, open, onOpen, onClose }) {
   const { pathname } = useLocation();
   const { user, ready } = useAuth();
+  const { items, busy: cartBusy } = useCart();
   const identity = ready ? (user?.id ?? 'guest') : '';
   const [thread, setThread] = useState({ owner: '', messages: [] });
   const [draft, setDraft] = useState('');
@@ -115,11 +118,15 @@ export default function HyperBot({ visible, open, onOpen, onClose }) {
   async function send(value = draft) {
     const message = value.trim() || (photo ? 'Hãy phân tích ảnh linh kiện này.' : '');
     if (message.length < 2 || controller.current || busy || photoBusy || thread.owner !== identity) return;
+    if (!user && cartBusy) { setError('Giỏ hàng đang đồng bộ. Hãy gửi lại câu hỏi sau khi tải xong.'); return; }
     const request = new AbortController();
     controller.current = request;
     setBusy(true); setError(''); setPending(message);
     try {
-      const data = await api('/ai/assistant', { method: 'POST', body: { message, photo }, signal: request.signal });
+      const productSlug = pathname.match(/^\/san-pham\/([a-z0-9-]+)$/i)?.[1];
+      const data = await api('/ai/assistant', { method: 'POST', body: {
+        message, photo, productSlug, ...(!user && { cart: items.map(cartLine) }),
+      }, signal: request.signal });
       setThread({ owner: identity, ...data }); setDraft(''); setPhoto(null);
     } catch (error) {
       if (error.name !== 'AbortError') {
@@ -163,9 +170,11 @@ export default function HyperBot({ visible, open, onOpen, onClose }) {
           {message.questions?.map(question => <div key={question.label}><p>{question.label}</p>
             {message === last && <div className="bot-chips">{question.choices.map(choice => <button key={choice} disabled={busy} onClick={() => send(choice)}>{choice}</button>)}</div>}
           </div>)}
+          <BuildAlternatives alternative={message.alternative} singles={message.singles} />
           {message.plans?.length > 0 && <PlanCards plans={message.plans} />}
           {message.comparison?.length >= 2 && <Comparison rows={message.comparison} />}
           {message.sources?.length > 0 && <div className="bot-chips">{message.sources.map(product => <Link key={product.id} to={'/san-pham/' + product.slug} onClick={close}>{product.name}</Link>)}</div>}
+          {message.siteLinks?.length > 0 && <div className="bot-chips">{message.siteLinks.map(link => <Link key={link.label} to={link.path} onClick={close}>{link.label}</Link>)}</div>}
           {message.detail && <details><summary>Vì sao chọn cấu hình này?</summary><p className="pre-wrap">{message.detail}</p></details>}
           {message.notice && <small>{message.notice}</small>}
         </article>)}

@@ -2,8 +2,11 @@ import { randomBytes } from 'node:crypto';
 import { AssistantSession, Product, publicProduct } from '@hypergear/core/models';
 import { auth, cookies, rateLimit, webOrigin } from '@hypergear/core/http';
 import { fail, normalize, text } from '@hypergear/core/validation';
-import { buildPc } from './builder.js';
+import { buildPc, recommendPc } from './builder.js';
+import { parsePcBudget, validPcBudget } from '@hypergear/core/pc-budget';
 import { generateAnswer } from './gemini.js';
+import { cartContext, explainCart, isCartQuestion, personalSiteAnswer, siteContext } from './site-context.js';
+import { parseBuildNote } from './build-preferences.js';
 
 const day = 24 * 60 * 60 * 1000;
 const profiles = [['balanced', 'Cân bằng'], ['gaming', 'Ưu tiên gaming'], ['creative', 'Ưu tiên công việc']];
@@ -18,17 +21,21 @@ export function collectNeeds(message, previous = {}) {
   const desktop = /\b(thung(?: may| pc)?|desktop|build pc|bo pc|rap may|may ban)\b/.test(input);
   if (desktop || /\b(build|rap|nang cap)\b.*\bpc\b/.test(input)) needs.intent = 'desktop';
   else if (laptop && (!previous.intent || /\b(chuyen sang|doi sang|muon mua|tu van)\b/.test(input))) needs.intent = 'laptop';
-  const budget = input.match(/(\d+(?:[.,]\d+)?)\s*(trieu|tr\b|m\b)/)?.[1];
-  const exactBudget = input.match(/\b(?:ngan sach|toi da|gia|duoi)\s*(\d{1,3}(?:[.,]\d{3}){2}|\d{7,9})(?!\d)/)?.[1];
-  if (budget) needs.budget = Math.round(Number(budget.replace(',', '.')) * 1e6);
-  else if (exactBudget) needs.budget = Number(exactBudget.replace(/[.,]/g, ''));
+  const budget = parsePcBudget(input);
+  if (budget !== undefined) needs.budget = budget;
+  if (/\b(workstation|may tram|threadripper)\b/.test(input)) needs.workstation = true;
+  if (/\b(?:chuyen sang|doi sang|lam lai)\b.*\b(?:pc gaming|pc pho thong|thung pc choi game)\b/.test(input)) delete needs.workstation;
+  if (needs.workstation) needs.intent = 'desktop';
   if (/\b(chi thung|chi tinh thung|thung pc|thung may|khong kem man|khong gom man)\b/.test(input)) needs.scope = 'tower';
   if (/\b(gom|kem|ca|bao gom)\s+(ca\s+)?(man hinh|phu kien)\b/.test(input) && !/\bkhong (?:kem|gom)\b/.test(input)) needs.scope = 'peripherals';
   if (/\b(game|gaming|choi game|esport)\b/.test(input)) needs.gaming = true;
   if (/\b(ai|agent|llm|ollama|cloud)\b/.test(input)) needs.ai = true;
-  if (/\b(ai local|chay local|chay tren may|chay truc tiep|ollama|llm local|local)\b/.test(input)) needs.aiMode = 'local';
-  if (/\b(cloud|api|qua mang)\b/.test(input) && !/\b(ai local|chay local|local|ollama)\b/.test(input)) needs.aiMode = 'cloud';
+  const local = /\b(local|chay tren may|chay truc tiep|ollama)\b/.test(input) &&
+    !/\b(khong|khong can|khong muon|khong dung)\s+(?:chay\s+)?(?:ai\s+)?(?:local|tren may|ollama)\b/.test(input);
+  const cloud = /\b(cloud|api|qua mang)\b/.test(input);
+  if (local || cloud) needs.aiMode = local && cloud ? 'hybrid' : local ? 'local' : 'cloud';
   if (/\b(ca hai|ket hop)\b/.test(input) && needs.ai) needs.aiMode = 'hybrid';
+  if (needs.aiMode === 'cloud') delete needs.minVram;
   if (/\b(full hd|1080p|fhd|2k|1440p|qhd|4k|2160p)\b/.test(input)) needs.display = input.match(/\b(full hd|1080p|fhd|2k|1440p|qhd|4k|2160p)\b/)[0];
   if (/\b(khong biet|chua biet|khong ro)\b/.test(input) && previous.gaming && !previous.display) needs.display = 'chưa xác định';
   if (/\b(uu tien game|uu tien gaming)\b/.test(input)) needs.priority = 'gaming';
@@ -41,13 +48,17 @@ export function collectNeeds(message, previous = {}) {
   if (/\b(da co|giu lai)\b.*\b(cpu|gpu|ram|ssd|nguon|mainboard|case)\b/.test(input)) needs.ownedPart = message;
   const keep = ['cpu', 'gpu', 'ram', 'ssd', 'nguon', 'mainboard', 'case'].filter(part => new RegExp('\\bgiu (?:nguyen )?' + part + '\\b').test(input));
   if (keep.length) needs.keep = keep.map(part => ({ ssd: 'storage', nguon: 'psu' }[part] ?? part));
+  if (/\b(build moi toan bo|bo linh kien da co|khong giu linh kien)\b/.test(input)) {
+    delete needs.ownedPart;
+    delete needs.keep;
+  }
   if (/\b(gia dinh|bo qua)\b/.test(input) && !needs.display && needs.gaming) needs.display = 'chưa xác định';
   return needs;
 }
 
 export function questionsFor(needs) {
   const questions = [];
-  if (!needs.budget || needs.budget < 1e6 || needs.budget > 300e6) questions.push({ label: 'Ngân sách tối đa của bạn là bao nhiêu (1–300 triệu đồng)?', choices: ['25 triệu', '35 triệu', '50 triệu'] });
+  if (!validPcBudget(needs.budget)) questions.push({ label: 'Ngân sách tối đa của bạn là bao nhiêu (1 đồng đến 10 tỷ đồng)?', choices: [] });
   if (!needs.scope) questions.push({ label: 'Ngân sách chỉ tính thùng máy hay gồm màn hình và phụ kiện?', choices: ['Chỉ tính thùng máy', 'Gồm màn hình'] });
   if (needs.ai && !needs.aiMode) questions.push({ label: 'AI Agent chủ yếu gọi API/cloud, chạy mô hình trên máy hay kết hợp?', choices: ['Dùng API/cloud', 'Chạy AI local', 'Kết hợp cả hai'] });
   if (needs.gaming && !needs.display) questions.push({ label: 'Bạn chơi game nào và dùng màn hình Full HD, 2K hay 4K?', choices: ['Full HD', '2K', '4K', 'Chưa biết'] });
@@ -61,21 +72,56 @@ function bestVariant(product) {
 
 function catalogCard(product) {
   const variant = bestVariant(product);
-  return { id: String(product._id), slug: product.slug, name: product.name, brand: product.brand, category: product.category, price: variant?.price, stock: variant?.stock ?? 0, sku: variant?.sku, description: product.shortDescription, specs: product.specs };
+  return { id: String(product._id), slug: product.slug, name: product.name, brand: product.brand, category: product.category, price: variant?.price, stock: variant?.stock ?? 0, sku: variant?.sku, description: product.shortDescription, specifications: product.description?.slice(1, 10), specs: product.specs, observedAt: product.marketObservedAt };
 }
 
-function retrieveProducts(products, message, needs) {
+const gpuModels = message => [...clean(message).matchAll(/\b(rtx(?:\s+pro)?|gtx|rx)\s*[- ]?(\d{3,4})(?:\s*(ti|super)(?:\s*(super))?)?\b/g)]
+  .map(([,family, number, tier, extra]) => [family, number, tier, extra].filter(Boolean).join(' ').replace(/\s+/g, ' '));
+
+export function retrieveProducts(products, message, needs) {
   const stop = new Set(['cho', 'toi', 'voi', 'mua', 'nen', 'mot', 'nhu', 'the', 'nao', 'sanh', 'giua', 'nhieu', 'trieu', 'gia', 'muon', 'giup', 'hang', 'may', 'tinh', 'voi', 'nay']);
-  const words = [...new Set(clean(message).split(/[^a-z0-9]+/).filter(word => word.length > 2 && !stop.has(word) && !/^\d+$/.test(word)))];
-  return products.filter(p => needs.intent !== 'laptop' || p.category === 'Laptop')
+  const words = [...new Set(clean(message).split(/[^a-z0-9]+/).filter(word => word.length > 2 && !stop.has(word) && (!/^\d+$/.test(word) || /^\d{4}$/.test(word))))];
+  const models = [...new Set(gpuModels(message))];
+  const capacities = [...new Set([...clean(message).matchAll(/\b(6|8|12|16|24|32|48|96)\s*gb\b/g)].map(match => Number(match[1])))];
+  const eligible = products.filter(p => needs.intent !== 'laptop' || p.category === 'Laptop')
+    .filter(p => !needs.budget || bestVariant(p)?.price <= needs.budget);
+  if (models.length) {
+    return models.flatMap(model => {
+      const matches = eligible.filter(p => (needs.intent === 'laptop' || p.category === 'GPU') && gpuModels(p.name).includes(model));
+      matches.sort((a,b) => (bestVariant(a)?.price ?? Infinity) - (bestVariant(b)?.price ?? Infinity));
+      if (models.length === 1 && capacities.length) {
+        return capacities.flatMap(capacity => {
+          const matched = matches.find(product => product.specs?.vramGb === capacity || new RegExp('\\b' + capacity + '\\s*gb\\b', 'i').test(product.name));
+          return matched ? [catalogCard(matched)] : [];
+        });
+      }
+      return matches[0] ? [catalogCard(matches[0])] : [];
+    }).slice(0, 6);
+  }
+  return eligible
     .map(product => {
       const name = clean(product.name + ' ' + product.brand);
       const details = clean(product.category + ' ' + product.shortDescription);
       return { product, score: words.reduce((score, word) => score + (name.includes(word) ? 4 : details.includes(word) ? 1 : 0), 0) };
     })
-    .filter(({ product, score }) => (score > 0 || needs.intent === 'laptop') && (needs.intent !== 'laptop' || !needs.budget || bestVariant(product)?.price <= needs.budget))
+    .filter(({ score }) => score > 0 || needs.intent === 'laptop')
     .sort((a, b) => b.score - a.score || (b.product.sold ?? 0) - (a.product.sold ?? 0))
     .slice(0, 6).map(({ product }) => catalogCard(product));
+}
+
+export function requestMode(message, previous, photo) {
+  const input = clean(message);
+  if (isCartQuestion(message)) return 'cart';
+  if (/\b(so sanh|khac nhau|hay la)\b/.test(input) && gpuModels(input).length > 1) return 'compare';
+  if (/\bso sanh\b/.test(input)) return 'compare';
+  if (photo || /\b(la gi|de lam gi|co tac dung gi|co phai|giai thich|vi sao|tai sao)\b/.test(input)) return 'knowledge';
+  if (/\blaptop\b/.test(input) && !/\b(build|rap)\b.*\bpc\b/.test(input)) return 'laptop';
+  if (/\b(build|rap|nang cap|chon cau hinh|tu van)\b.*\b(pc|thung|desktop|may ban|cau hinh)\b/.test(input)) return 'desktop';
+  if (/\b(workstation|may tram|threadripper)\b/.test(input)) return 'desktop';
+  const parsed = previous.intent === 'desktop' ? parseBuildNote(message) : null;
+  if (parsed && (parsed.preferences.multipleGpu || parsePcBudget(input) !== undefined || /\b(trieu|ngan sach|chi tinh|full hd|1080p|2k|4k|qhd|cloud|local|vram|giu|bo qua|chua biet|khong ro|can bang|uu tien|gom man hinh|ca hai|build moi|bo linh kien)\b/.test(input) || /\d\s*tr\b/.test(input) || parsed.applied.length)) return 'desktop';
+  if (previous.intent === 'laptop' && /\b(trieu|ngan sach|uu tien)\b/.test(input)) return 'laptop';
+  return 'general';
 }
 
 function plansFor(products, needs, priorPlans) {
@@ -96,42 +142,65 @@ function plansFor(products, needs, priorPlans) {
       return { ...product, specs, variants: [variant] };
     });
   });
-  const preferences = { minRam: needs.minRam, minVram: needs.minVram };
+  const preferences = { ...needs.buildPreferences, minRam: needs.minRam ?? needs.buildPreferences?.minRam, minVram: needs.minVram ?? needs.buildPreferences?.minVram };
   const used = new Set();
-  const ordered = [...profiles].sort(([a], [b]) => Number(b === needs.priority) - Number(a === needs.priority));
+  const ordered = needs.workstation ? [['workstation', 'Máy trạm']] : [...profiles].sort(([a], [b]) => Number(b === needs.priority) - Number(a === needs.priority));
   return ordered.flatMap(([profile, label]) => {
     const build = buildPc(candidates, needs.budget, profile, preferences);
     if (!build.available) return [];
-    const key = build.parts.map(part => part.variant.sku).join('|');
+    const key = build.parts.map(part => part.variant.sku + ':' + part.quantity).join('|');
     if (used.has(key)) return [];
     used.add(key);
     return [{
-      label, total: build.total, remaining: build.remaining, warning: build.warning,
-      parts: build.parts.map(part => ({ id: part.id, slug: part.slug, name: part.name, sku: part.variant.sku, price: part.variant.price, role: part.specs.role })),
+      label, total: build.total, remaining: build.remaining, warning: build.warning + (build.parts.some(part => part.specs.role === 'cooler') ? '' : ' Bộ này dùng tản nhiệt kèm CPU.'),
+      parts: build.parts.map(part => ({ id: part.id, slug: part.slug, name: part.name, sku: part.variant.sku, price: part.variant.price, quantity: part.quantity, role: part.specs.role })),
     }];
   });
 }
 
-async function respond(message, needs, history, photo, signal) {
-  if (needs.intent === 'desktop') {
+async function respond(message, needs, history, photo, signal, mode, context = {}) {
+  if (mode === 'cart') {
+    const cart = await cartContext(context.user, context.guestCart);
+    const compatibility = /\b(tuong thich|lap|ghep|linh kien nay|hop voi nhau|cau hinh)\b/.test(clean(message));
+    return reply(explainCart(cart, compatibility), {
+      siteLinks: [{ label: 'Xem giỏ hàng', path: '/gio-hang' }], privateContext: true,
+    });
+  }
+  const personal = await personalSiteAnswer(message, context.user);
+  if (personal) return reply(personal, { siteLinks: siteContext(message), privateContext: true });
+  if (mode === 'desktop') {
     const questions = questionsFor(needs);
-    const summary = ['thùng PC', needs.budget ? 'ngân sách ' + money(needs.budget) : '', needs.gaming ? 'gaming' : '', needs.ai ? 'AI Agent' : ''].filter(Boolean).join(', ');
-    if (questions.length) return reply('Mình đã ghi nhận ' + summary + '. Cho mình thêm vài thông tin để chọn đúng linh kiện.', { questions });
+    const summary = [needs.workstation ? 'máy trạm' : 'thùng PC', needs.budget ? 'ngân sách ' + money(needs.budget) : '', needs.gaming ? 'gaming' : '', needs.ai ? 'AI Agent' : ''].filter(Boolean).join(', ');
+    const clarify = () => reply('Mình đã ghi nhận ' + summary + '. Cho mình thêm vài thông tin để chọn đúng linh kiện.', { questions });
+    if (!validPcBudget(needs.budget)) return clarify();
     if (needs.scope === 'peripherals') return reply('Mình cần phần ngân sách tối đa dành riêng cho thùng máy để chừa tiền màn hình và phụ kiện. Ví dụ: “Chỉ tính thùng máy 22 triệu”.');
     if (needs.ownedPart) return reply('Mình đã ghi nhận bạn có linh kiện muốn tận dụng. Cần kiểm tra mã model, kích thước và thông số linh kiện đó trước khi báo giá phần còn thiếu. Hiện mình chưa thể xác minh bộ linh kiện ngoài catalog.');
     const products = await Product.find({ active: true, 'specs.role': { $exists: true } }).lean();
-    const plans = plansFor(products, needs, history.findLast(row => row.plans?.length)?.plans);
-    if (!plans.length) return reply('Chưa có bộ thùng PC đủ hàng và đạt các tiêu chí đã xác minh trong ngân sách. Bạn có thể nới ngân sách hoặc điều chỉnh yêu cầu RAM/VRAM.');
+    const purpose = needs.workstation ? 'workstation' : needs.priority ?? (needs.gaming ? 'gaming' : 'balanced');
+    const preferences = { ...needs.buildPreferences, minRam: needs.minRam ?? needs.buildPreferences?.minRam,
+      minVram: needs.minVram ?? needs.buildPreferences?.minVram };
+    const plans = questions.length ? [] : plansFor(products, needs, history.findLast(row => row.plans?.length)?.plans);
+    if (!plans.length) {
+      if (needs.keep?.length) return questions.length ? clarify() : reply('Chưa có cấu hình hợp lệ khi giữ các linh kiện đã chọn.');
+      const result = recommendPc(products, needs.budget, purpose, preferences);
+      if (result.available) return questions.length ? clarify() : reply('Mình chưa tìm được phương án phù hợp để báo giá. Hãy cho mình thêm yêu cầu về cấu hình.');
+      return reply(result.message, { alternative: result.alternative, singles: result.singles, questions: questions.slice(0, 1) });
+    }
     const explanation = await generateAnswer(message, { needs, plans }, { signal, photo });
     return reply('Tìm được ' + plans.length + ' phương án khác nhau trong ' + money(needs.budget) + '. Giá dưới đây chỉ tính thùng máy.', {
       plans, detail: explanation.aiAvailable ? explanation.text : null, notice: explanation.error,
     });
   }
-  const products = await Product.find({ active: true }).lean();
-  const sources = retrieveProducts(products, message, needs);
-  const comparison = /\bso sanh\b/.test(clean(message)) ? sources.slice(0, 3) : [];
+  const current = collectNeeds(message);
+  const viewed = typeof context.productSlug === 'string' && /\b(san pham nay|mau nay|linh kien nay|mon nay|card nay)\b/.test(clean(message))
+    ? await Product.findOne({ active: true, slug: context.productSlug }).lean() : null;
+  const help = photo ? [] : siteContext(message);
+  if (help.length && !viewed) return reply(help.map(entry => entry.text).join('\n\n'), { siteLinks: help });
+  const products = viewed ? [] : await Product.find({ active: true }).lean();
+  const sources = viewed ? [catalogCard(viewed)] : retrieveProducts(products, message, mode === 'laptop' ? { ...needs, intent: 'laptop' } : { ...current, intent: /\blaptop\b/.test(clean(message)) ? 'laptop' : undefined });
+  const comparison = mode === 'compare' && sources.length >= 2 ? sources.slice(0, 3) : [];
   const explanation = await generateAnswer(message, sources, {
-    history: history.slice(-8).map(({ role, text }) => ({ role, text })),
+    history: history.filter(row => !row.privateContext).slice(-8).map(({ role, text }) => ({ role, text })),
     photo, signal,
   });
   const fallback = photo ? 'Gemini chưa phản hồi nên mình chưa phân tích được ảnh. Bạn có thể gửi lại ảnh hoặc nhập model bằng chữ.' :
@@ -188,12 +257,21 @@ export function installAssistant(app) {
     const session = await AssistantSession.findOneAndUpdate({ _id: req.chatOwner }, {
       $setOnInsert: { expiresAt: new Date(+now + day), needs: {}, messages: [], revision: 0 },
     }, { upsert: true, returnDocument: 'after' }).lean();
-    const needs = collectNeeds(message, session.needs);
+    const mode = requestMode(message, session.needs, photo);
+    const needs = ['laptop', 'desktop'].includes(mode)
+      ? { ...collectNeeds(message, session.needs.intent === mode ? session.needs : {}), intent: mode }
+      : session.needs;
+    if (mode === 'desktop') {
+      needs.buildPreferences = { ...needs.buildPreferences, ...parseBuildNote(message).preferences };
+      if (needs.aiMode === 'cloud' && !needs.minVram) delete needs.buildPreferences.minVram;
+    }
     const controller = new AbortController();
     res.once('close', () => { if (!res.writableFinished) controller.abort(); });
-    const answer = await respond(message, needs, session.messages, photo, controller.signal);
+    const answer = await respond(message, needs, session.messages, photo, controller.signal, mode, {
+      user: req.user, guestCart: req.body.cart, productSlug: req.body.productSlug,
+    });
     if (controller.signal.aborted) return;
-    const messages = [...session.messages, { role: 'user', text: message, hasPhoto: Boolean(photo) }, answer].slice(-24);
+    const messages = [...session.messages, { role: 'user', text: message, hasPhoto: Boolean(photo), privateContext: Boolean(answer.privateContext) }, answer].slice(-24);
     const saved = await AssistantSession.updateOne({ _id: req.chatOwner, revision: session.revision, expiresAt: { $eq: session.expiresAt, $gt: new Date() } }, {
       $set: { messages, needs }, $inc: { revision: 1 },
     });
@@ -204,8 +282,8 @@ export function installAssistant(app) {
 
 export async function legacyChat(message) {
   const needs = collectNeeds(message);
-  if (needs.intent === 'desktop') {
-    const answer = await respond(message, needs, []);
+  if (requestMode(message, {}) === 'desktop') {
+    const answer = await respond(message, needs, [], undefined, undefined, 'desktop');
     return { answer: { provider: 'rules', aiAvailable: false, text: answer.text, ...answer }, sources: [], retrieval: 'pc-builder' };
   }
   const products = await Product.find({ active: true }).lean();

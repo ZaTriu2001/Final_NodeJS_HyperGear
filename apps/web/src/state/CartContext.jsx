@@ -65,12 +65,12 @@ export function CartProvider({ children }) {
     return added;
   }
   const addBuild = parts => apply(async () => {
-    const lines = parts.map(part => ({ productId: part.id, sku: part.sku, price: part.price, quantity: 1 }));
+    const lines = parts.map(part => ({ productId: part.id, sku: part.sku, price: part.price, quantity: part.quantity ?? 1 }));
     if (userId) return (await api('/orders/cart/build', { method: 'POST', body: { lines } })).items;
     const merged = new Map(items.map(item => [item.key, cartLine(item)]));
     for (const part of lines) {
       const key = part.productId + ':' + part.sku;
-      merged.set(key, { ...part, quantity: (merged.get(key)?.quantity ?? 0) + 1 });
+      merged.set(key, { ...part, quantity: (merged.get(key)?.quantity ?? 0) + part.quantity });
     }
     const { items: resolved } = await api('/orders/cart/resolve', { method: 'POST', body: { lines: [...merged.values()] } });
     for (const part of lines) {

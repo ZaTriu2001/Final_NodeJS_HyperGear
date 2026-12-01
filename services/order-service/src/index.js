@@ -81,16 +81,19 @@ app.put('/cart/items', auth, async (request, response) => {
 });
 app.post('/cart/build', auth, async (request, response) => {
   const lines = validateLines(request.body.lines);
-  if (!lines.length || lines.length !== request.body.lines.length || lines.length > 8 || lines.some(line => line.quantity !== 1)) fail(400, 'Cấu hình không hợp lệ.');
+  if (!lines.length || lines.length !== request.body.lines.length || lines.length > 8 || lines.some(line => line.quantity > 8)) fail(400, 'Cấu hình không hợp lệ.');
   const expected = request.body.lines.map(line => integer(line.price, 'Giá dự kiến', 1, 1000000000));
   let cart;
   await mongoose.connection.transaction(async session => {
     cart = await getCart(request.user._id, session);
     const selected = await resolveLines(lines, session, true);
     for (const [index, item] of selected.entries()) {
+      if (item.quantity !== 1 && !(item.product.specs?.role === 'ram' && item.product.specs.dimmType === 'RDIMM')) {
+        fail(400, 'Chỉ RAM RDIMM có thể có nhiều thanh trong dòng cấu hình.');
+      }
       if (item.variant.price !== expected[index]) fail(409, 'Giá cấu hình đã thay đổi. Hãy yêu cầu báo giá lại.');
       const line = cart.lines.find(line => String(line.productId) === item.product.id && line.sku === item.variant.sku);
-      const quantity = (line?.quantity ?? 0) + 1;
+      const quantity = (line?.quantity ?? 0) + item.quantity;
       if (quantity > 99 || quantity > item.variant.stock) fail(409, 'Giỏ hàng vượt quá tồn kho của ' + item.product.name + '.');
       if (line) line.quantity = quantity;
       else cart.lines.push(...persistedLines([item]));

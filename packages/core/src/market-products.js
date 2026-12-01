@@ -1,5 +1,7 @@
 import { normalize } from './validation.js';
 import catalog from './market-products.json' with { type: 'json' };
+import builderCatalog from './builder-products.json' with { type: 'json' };
+import workstationCatalog from './workstation-products.json' with { type: 'json' };
 
 const guidance = {
   GPU: 'Đối chiếu chiều dài, bề dày, công suất nguồn và đầu cắm trước khi lắp vào case.',
@@ -15,8 +17,9 @@ const guidance = {
   'Phụ kiện': 'Kiểm tra kết nối, kích thước và hệ điều hành tương thích với thiết bị sẽ sử dụng.',
 };
 
-export const marketProducts = catalog.products.map(item => {
+export const marketProducts = [...catalog.products, ...builderCatalog.products, ...workstationCatalog].map(item => {
   const { slug, name, brand, category, price, images, facts, marketUrl, marketSku, observedAt, featuredSource, specSource } = item;
+  const { specSource: compatibilitySource, ...compatibility } = item.compatibility ?? builderCatalog.specifications[slug] ?? {};
   const mainFacts = facts.slice(0, 2).map(([key, value]) => key + ' ' + value);
   const shortDescription = mainFacts.length ? mainFacts.join(' · ') : name;
   return {
@@ -30,8 +33,10 @@ export const marketProducts = catalog.products.map(item => {
       guidance[category],
       'Giá được ghi nhận từ trang sản phẩm ngày ' + observedAt.split('-').reverse().join('/') + '.',
     ],
-    marketUrl, marketObservedAt: observedAt, marketFeatured: Boolean(featuredSource), marketFeaturedSource: featuredSource, marketSpecSource: specSource ?? '',
-    searchText: normalize([name, brand, category, marketSku, ...mainFacts].join(' ')),
+    marketUrl, marketObservedAt: observedAt, marketFeatured: Boolean(featuredSource), marketFeaturedSource: featuredSource, marketSpecSource: compatibilitySource ?? specSource ?? '',
+    searchText: normalize([name, brand, category, marketSku, ...mainFacts, ...(compatibility.workstation ? ['workstation', 'máy trạm'] : [])].join(' ')),
+    ...(compatibility.workstation && { tags: ['Workstation', 'Máy trạm'] }),
+    ...(compatibility.role && { specs: { ...compatibility, demo: false } }),
     active: true, sold: 0, rating: 0,
     variants: [{ sku: 'HG-' + slug.slice(3).toUpperCase(), name: 'Phiên bản niêm yết', price,
       costPrice: Math.round(price * .8), stock: 10, image: images[0] }],

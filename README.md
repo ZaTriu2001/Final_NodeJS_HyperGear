@@ -18,7 +18,7 @@ docker compose up -d --build --wait --wait-timeout 180
 - Admin: admin@gmail.com / HyperGear@2026
 - Customer: customer@gmail.com / Customer@2026
 
-Seed mặc định nạp 200 sản phẩm thuộc 11 danh mục, 573 ảnh lưu trong dự án và hai tài khoản demo. Xem danh mục tại `/san-pham`. Các trang chi tiết ghi nguồn và ngày ghi nhận giá. Giá vốn, tồn kho và thanh toán dùng cho demo. Seed giữ tài khoản, giá, tồn kho và đơn đã có. CI dùng `CATALOG_MODE=fixture` để kiểm thử với dữ liệu cố định. Các cổng demo bind loopback. Docker tự tạo JWT secret trong volume riêng nếu biến `JWT_SECRET` chưa cấu hình.
+Seed mặc định nạp 244 sản phẩm thuộc 11 danh mục, 647 ảnh lưu trong dự án và hai tài khoản demo. Xem danh mục tại `/san-pham`. Các trang chi tiết ghi nguồn và ngày ghi nhận giá. Giá vốn, tồn kho và thanh toán dùng cho demo. Seed giữ tài khoản, giá, tồn kho và đơn đã có. CI dùng `CATALOG_MODE=fixture` để kiểm thử với dữ liệu cố định. Các cổng demo bind loopback. Docker tự tạo JWT secret trong volume riêng nếu biến `JWT_SECRET` chưa cấu hình.
 
 ~~~sh
 docker compose ps
@@ -41,10 +41,28 @@ npm run demo:local
 
 Script tải MongoDB chính thức qua mongodb-memory-server nhưng dùng WiredTiger và lưu dữ liệu thật trong .local/mongo. Không giả lập cơ sở dữ liệu. Nếu không bật các tiến trình RabbitMQ/Mailpit/worker, sự kiện chỉ nằm trong outbox, chưa gửi email. Xem docs/M1-M2-HANDOFF.md để chạy phần email native.
 
+## Hosting trên Render
+
+Tạo Web Service từ nhánh `feature/m3-m4-completion`. Có thể dùng `render.yaml` hoặc nhập cấu hình thủ công như dưới đây.
+
+| Thiết lập | Giá trị |
+| --- | --- |
+| Runtime | Node 24.22.1 |
+| Build | `npm ci --include=dev --ignore-scripts --no-audit --no-fund && npm run build` |
+| Start | `npm run start:render` |
+| Health check | `/healthz` |
+| MONGODB_URI | MongoDB Atlas replica set có database riêng tên `hypergear` |
+| JWT_SECRET | Secret do Render sinh, tối thiểu 32 ký tự |
+
+Chỉ gateway nhận kết nối công khai và phân phối cả website lẫn API. Các dịch vụ Node chạy trên loopback. Mỗi lần khởi động, seed cập nhật catalog và giữ dữ liệu đang dùng. Chế độ hosting bỏ qua các tài khoản demo. Nếu cần tài khoản quản trị, đặt `HOSTED_ADMIN_EMAIL` và `HOSTED_ADMIN_PASSWORD` riêng trong Render.
+
+Có thể thêm `GEMINI_API_KEY` và cấu hình Google OAuth cho URL HTTPS. Để gửi email cần `RABBITMQ_URL`, `SMTP_HOST` và thông tin SMTP tương ứng. Khi thiếu các cấu hình đó, đặt hàng vẫn lưu sự kiện vào outbox và chức năng email chưa hoạt động. Redis và Elasticsearch có thể kết nối qua các URL dịch vụ tương ứng.
+
 ## Kiểm thử
 
 ~~~sh
 npm run lint
+npm run test:unit
 npm test
 npm run build
 npm run test:integration
@@ -79,7 +97,7 @@ Browser E2E (cần stack đang chạy ở localhost:8080): chạy `npx playwrigh
 - Dashboard Chart.js: revenue/profit, users/new users/orders/quantity, nhóm năm/quý/tháng/tuần/ngày, khoảng ngày UTC+7, category và best sellers.
 - Bình luận guest/account, sửa/xóa đúng chủ sở hữu; rating một vote/account được sửa; Socket.IO + Redis cập nhật giữa hai catalog replicas.
 - Elasticsearch index đồng bộ thay đổi sản phẩm, ưu tiên khớp đúng rồi mới fuzzy; MongoDB vẫn quyết định giá/tồn/visibility. API báo rõ provider khi fallback.
-- PC Builder kiểm tra ngân sách, socket, RAM, nguồn, kích thước và tản nhiệt với bộ dữ liệu tương thích dùng trong kiểm thử. Catalog 200 sản phẩm cần bổ sung thông số tương thích trước khi PC Builder có thể đề xuất cấu hình từ dữ liệu mới. Hyper Bot lấy ngữ cảnh từ catalog MongoDB và dùng Gemini để giải thích.
+- PC Builder chọn từ nhóm linh kiện có thông số tương thích trong catalog, kiểm tra ngân sách, socket, RAM, nguồn, đầu cắm, kích thước và tản nhiệt. Nhận ngân sách nguyên từ 1đ đến 10 tỷ; khi thiếu ngân sách, trang hiển thị mức tối thiểu, phương án thay linh kiện hoặc danh sách món mua lẻ. Chế độ máy trạm hỗ trợ một GPU và nhiều thanh ECC RDIMM. Hyper Bot dùng Gemini để giải thích, so sánh và trả lời kiến thức chung.
 - Receipt sau thanh toán; confirmation sau admin confirmed; email reset qua RabbitMQ + SMTP.
 - Google OAuth code flow + PKCE/state/nonce và ID token verification đã có. Cần Google client ID/secret để dùng thực tế; chưa được tính là đã nghiệm thu Google.
 
@@ -105,6 +123,6 @@ Không dùng mã/token tự tạo để giả lập Google thành công. Chỉ e
 
 ## Kiến trúc và bàn giao
 
-Xem [kiểm thử và đối chiếu 35 tiêu chí](docs/QA-AUDIT-2026-11-27.md), [kiến trúc](docs/ARCHITECTURE.md) và [backlog](docs/BACKLOG.md). Khi demo đang chạy, dùng `node scripts/check-market-catalog.mjs` để kiểm tra 200 trang chi tiết và tất cả ảnh của catalog mặc định.
+Xem [kiểm thử và đối chiếu 35 tiêu chí](docs/QA-AUDIT-2026-11-27.md), [kiến trúc](docs/ARCHITECTURE.md) và [backlog](docs/BACKLOG.md). Khi demo đang chạy, dùng `node scripts/check-market-catalog.mjs` để kiểm tra các trang chi tiết và tất cả ảnh của catalog mặc định.
 
 Nhóm: Trần Gia Triều — 519H0245; Nguyễn Anh Quốc — 523H0086. Deadline và điều kiện 2 commit/tuần không còn dùng làm điều kiện đánh giá tiến độ theo cập nhật của nhóm.
