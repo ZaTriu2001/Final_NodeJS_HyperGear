@@ -7,17 +7,16 @@ import { recommendPc } from './builder.js';
 import { generateAnswer } from './gemini.js';
 import { installAssistant, legacyChat } from './assistant.js';
 import { parseBuildNote } from './build-preferences.js';
+import { providerConfigured, providerRequest } from './provider.js';
 const app = appBase('ai-service', { jsonLimit: '960kb' });
 installAssistant(app);
-app.get('/config', (_req,res)=>res.json({ geminiConfigured: Boolean(process.env.GEMINI_API_KEY), model: process.env.GEMINI_MODEL ?? 'gemini-flash-lite-latest' }));
+app.get('/config', (_req,res)=>res.json({ geminiConfigured: providerConfigured(), model: process.env.GEMINI_MODEL ?? 'gemini-flash-lite-latest' }));
 app.post('/admin/provider-health', auth, admin, rateLimit(5), async (_req,res) => {
-  if (!process.env.GEMINI_API_KEY) return res.status(503).json({ configured: false });
+  if (!providerConfigured()) return res.status(503).json({ configured: false });
   const model=process.env.GEMINI_MODEL??'gemini-flash-lite-latest';
   if (!/^[a-zA-Z0-9._-]+$/.test(model)) return res.status(400).json({message:'Invalid model configuration'});
   try {
-    const response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{
-      method:'POST',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json','x-goog-api-key':process.env.GEMINI_API_KEY},
-      body:JSON.stringify({contents:[{role:'user',parts:[{text:'Reply with OK.'}]}],generationConfig:{maxOutputTokens:16}})});
+    const response=await providerRequest({contents:[{role:'user',parts:[{text:'Reply with OK.'}]}],generationConfig:{maxOutputTokens:16}});
     const data=await response.json().catch(()=>({}));
     const message=String(data.error?.message??'').replace(/\b(?:AQ\.[A-Za-z0-9_-]+|AIza[A-Za-z0-9_-]+)\b/g,'[redacted]').slice(0,700);
     res.set('Cache-Control','no-store').json({configured:true,model,upstreamStatus:response.status,available:response.ok,
