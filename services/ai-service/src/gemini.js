@@ -13,9 +13,13 @@ export async function generateAnswer(question, context, { history = [], photo, s
     if (!response.ok) {
       const data = await response.json().catch(() => ({}));
       const reasons = data.error?.details?.map(detail => detail.reason).filter(Boolean) ?? [];
+      const providerMessage = String(data.error?.message ?? '');
       let error = 'Gemini chưa khả dụng (HTTP ' + response.status + ').';
-      if (reasons.includes('API_KEY_INVALID')) error = 'Gemini API key không hợp lệ. Cần cập nhật key trong cấu hình máy chủ.';
+      if (reasons.includes('API_KEY_INVALID') || /API key.*(?:not valid|invalid|expired)/i.test(providerMessage)) error = 'Gemini API key không hợp lệ hoặc đã hết hạn. Cần cập nhật key trong cấu hình máy chủ.';
       else if (reasons.includes('API_KEY_SERVICE_BLOCKED')) error = 'API key chưa được phép gọi Gemini. Kiểm tra giới hạn dịch vụ của key.';
+      else if (/leaked/i.test(providerMessage)) error = 'Google đã chặn API key bị lộ. Cần thay key mới trong cấu hình máy chủ.';
+      else if (/billing|free tier.*not available|region|location/i.test(providerMessage)) error = 'Google yêu cầu kiểm tra khu vực hoặc thiết lập thanh toán của dự án Gemini.';
+      else if (/Unknown name|Invalid JSON payload|Invalid value at/i.test(providerMessage)) error = 'Gemini từ chối định dạng yêu cầu. Cần kiểm tra phiên bản API và model.';
       else if (response.status === 429) error = 'Gemini đã hết hạn mức tạm thời.';
       else if (response.status === 404) error = 'Model Gemini chưa khả dụng với cấu hình hiện tại.';
       return { provider: 'rules', aiAvailable: false, error, text: 'Đề xuất bên dưới được tính bằng dữ liệu cửa hàng và rule engine; chưa có diễn giải từ Gemini.' };
