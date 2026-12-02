@@ -37,8 +37,17 @@ const demoAccounts = [
 ];
 const hostedAdmin = process.env.HOSTED_ADMIN_EMAIL?.trim().toLowerCase();
 const hostedPassword = process.env.HOSTED_ADMIN_PASSWORD;
-const hostedAccounts = hostedAdmin && hostedPassword ? [[hostedAdmin, hostedPassword, 'admin', 'HyperGear Admin']] : [];
+const hostedCustomer = process.env.HOSTED_CUSTOMER_EMAIL?.trim().toLowerCase();
+const hostedCustomerPassword = process.env.HOSTED_CUSTOMER_PASSWORD;
+const hostedAccounts = [
+  ...(hostedAdmin && hostedPassword ? [[hostedAdmin, hostedPassword, 'admin', 'HyperGear Admin']] : []),
+  ...(hostedCustomer && hostedCustomerPassword ? [[hostedCustomer, hostedCustomerPassword, 'customer', 'Khách hàng']] : []),
+];
 for (const [email, password, role, fullName] of process.env.HYPERGEAR_HOSTED === '1' ? hostedAccounts : demoAccounts) {
+  const existing = await User.findOne({ email }).select('role status');
+  if (existing && (existing.role !== role || existing.status !== 'active')) {
+    throw new Error('Configured account requires an explicit role/status review before provisioning.');
+  }
   const passwordHash = await bcrypt.hash(password, 12);
   await User.updateOne({ email }, { $setOnInsert: { email, passwordHash, role, fullName, phone: '0901234567', status: 'active', loyaltyPoints: 0,
     addresses: [{ recipient: fullName, phone: '0901234567', street: '123 Đường Demo', ward: 'Phường Demo', province: 'Hồ Chí Minh', isDefault: true, note: '' }] } }, { upsert: true });
