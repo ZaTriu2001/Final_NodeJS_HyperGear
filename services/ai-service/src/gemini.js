@@ -1,4 +1,8 @@
 export async function generateAnswer(question, context, { history = [], photo, signal } = {}) {
+  if (/\bpassword\b|mật\s+khẩu|mat\s+khau/i.test(question)) return {
+    provider: 'rules', aiAvailable: false,
+    text: 'Thông tin mật khẩu chỉ được xử lý bằng biểu mẫu bảo mật của HyperGear. Không gửi mật khẩu trong tin nhắn.',
+  };
   if (!process.env.GEMINI_API_KEY) return { provider: 'rules', text: 'Chưa cấu hình Gemini. Hệ thống vẫn kiểm tra ngân sách, tồn kho và tương thích từ catalog.', aiAvailable: false };
   const model = process.env.GEMINI_MODEL ?? 'gemini-flash-lite-latest';
   if (!/^[a-zA-Z0-9._-]+$/.test(model)) return { provider: 'rules', aiAvailable: false, error: 'Cấu hình model Gemini không hợp lệ.', text: 'Chưa thể kết nối Gemini.' };

@@ -7,8 +7,10 @@ import { User, Session, PasswordReset, Outbox, publicUser } from '@hypergear/cor
 import { appBase, auth, issueSession, clearSession, cookies, rateLimit, start, webOrigin } from '@hypergear/core/http';
 import { address, email, phone, password, text, objectId, fail } from '@hypergear/core/validation';
 import { userAdmin } from './admin.js';
+import { emailConnect } from './email-connect.js';
 const app = appBase('auth-service');
 app.use('/admin', userAdmin);
+app.use('/email', emailConnect);
 const limited = rateLimit();
 const hash = value => createHash('sha256').update(value).digest('hex');
 const oauth = new OAuth2Client(process.env.GOOGLE_CLIENT_ID, process.env.GOOGLE_CLIENT_SECRET, webOrigin + '/api/auth/google/callback');

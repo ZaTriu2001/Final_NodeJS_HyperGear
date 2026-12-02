@@ -76,6 +76,9 @@ export const EmailDelivery = model('EmailDelivery', new Schema({
 export async function initModels() {
   await Promise.all(Object.values(mongoose.models).map(value => value.init()));
 }
+export const IntegrationSecret = model('IntegrationSecret', new Schema({
+  _id: String, value: { type: String, select: false },
+}, { timestamps: true }));
 export function publicUser(user) {
   return { id: String(user._id), fullName: user.fullName, email: user.email, phone: user.phone ?? '',
     role: user.role, loyaltyPoints: user.loyaltyPoints, addresses: user.addresses,

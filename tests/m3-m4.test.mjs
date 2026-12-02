@@ -155,3 +155,10 @@ test('Hyper Bot account actions keep credentials out of history and require auth
   assert.equal((await shopper('auth','/login','POST',{email,password:secret})).status,200);
   assert.equal((await shopper('auth','/me')).data.user.fullName,'Khách Hyper Bot');
 });
+
+test('email sender connection requires an admin session and valid OAuth state', async () => {
+  assert.equal((await guest('auth','/email/start')).status,401);
+  assert.equal((await bob('auth','/email/start')).status,403);
+  assert.equal((await admin('auth','/email/start')).status,503);
+  assert.equal((await admin('auth','/email/callback?code=untrusted&state=forged')).status,400);
+});
