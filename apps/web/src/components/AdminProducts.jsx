@@ -6,10 +6,10 @@ import Pagination from './Pagination';
 const emptyVariant=()=>({sku:'',name:'',price:100000,costPrice:70000,stock:0,image:'/products/accessory.svg'});
 const empty=()=>({name:'',slug:'',brand:'',category:'',shortDescription:'',description:['','','','',''],images:['/products/accessory.svg','/products/detail-performance.svg','/products/detail-warranty.svg'],variants:[emptyVariant(),emptyVariant()],specs:{},active:true,newArrival:false});
 const specFields={
-  cpu:[['socket','Socket CPU'],['power','Công suất dự kiến (W)','number'],['score','Điểm hiệu năng demo','number'],['integratedGraphics','Có đồ họa tích hợp','boolean']],
+  cpu:[['socket','Socket CPU'],['power','Công suất dự kiến (W)','number'],['score','Điểm hiệu năng','number'],['integratedGraphics','Có đồ họa tích hợp','boolean']],
   mainboard:[['socket','Socket'],['memoryType','Chuẩn RAM'],['formFactor','Kích thước mainboard'],['maxMemoryGb','RAM tối đa (GB)','number'],['storageInterfaces','Giao tiếp lưu trữ (cách nhau dấu phẩy)','array']],
   ram:[['memoryType','Chuẩn RAM'],['capacityGb','Dung lượng RAM (GB)','number']],
-  gpu:[['power','Công suất dự kiến (W)','number'],['lengthMm','Chiều dài (mm)','number'],['score','Điểm hiệu năng demo','number']],
+  gpu:[['power','Công suất dự kiến (W)','number'],['lengthMm','Chiều dài (mm)','number'],['score','Điểm hiệu năng','number']],
   psu:[['wattage','Công suất nguồn (W)','number']],case:[['formFactors','Mainboard hỗ trợ (cách nhau dấu phẩy)','array'],['maxGpuLengthMm','GPU dài tối đa (mm)','number'],['maxCoolerHeightMm','Tản nhiệt cao tối đa (mm)','number']],
   cooler:[['sockets','Socket hỗ trợ (cách nhau dấu phẩy)','array'],['coolingWatts','Khả năng tản nhiệt (W)','number'],['heightMm','Chiều cao (mm)','number']],storage:[['storageInterface','Giao tiếp lưu trữ'],['capacityGb','Dung lượng (GB)','number']],
 };

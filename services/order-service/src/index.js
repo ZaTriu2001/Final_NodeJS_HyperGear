@@ -138,7 +138,7 @@ app.post('/', auth, async (request, response) => {
   const requestHash = digest(body);
   const previous = await Order.findOne({ userId: request.user._id, idempotencyKey: key });
   if (previous) { if (previous.requestHash !== requestHash) fail(409, 'Mã thanh toán đã được dùng cho nội dung khác.'); return response.json(publicOrder(previous)); }
-  if (request.body.paymentResult !== 'success') fail(402, 'Thanh toán mô phỏng thất bại. Giỏ hàng, điểm và tồn kho được giữ nguyên.');
+  if (request.body.paymentResult !== 'success') fail(402, 'Thanh toán chưa thành công. Giỏ hàng, điểm và tồn kho được giữ nguyên.');
   let order;
   try {
     await mongoose.connection.transaction(async session => {

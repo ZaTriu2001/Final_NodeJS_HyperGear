@@ -49,7 +49,7 @@ describe('cart input and persistence', () => {
     const fetchMock = vi.fn().mockRejectedValueOnce(new Error('offline')).mockImplementation(() => response({ items: [item] }));
     vi.stubGlobal('fetch', fetchMock);
     render(<AuthContext.Provider value={{ user, ready: true }}><CartProvider><CartRetryProbe /></CartProvider></AuthContext.Provider>);
-    await screen.findByText('offline');
+    await screen.findByText(/Kết nối bị gián đoạn/);
     fireEvent.click(screen.getByRole('button', { name: 'Retry cart' }));
     await screen.findByText('Count: 1');
     expect(fetchMock.mock.calls[1][0]).toBe('/api/orders/cart/merge');
@@ -60,7 +60,7 @@ describe('cart input and persistence', () => {
 describe('authentication and checkout UI', () => {
   it('guest can visit checkout and is asked to authenticate before payment', () => {
     providers(<CheckoutPage />, { user: null }); expect(screen.getByText('Đăng nhập để hoàn tất mua hàng')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Thanh toán mô phỏng' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Xác nhận đặt hàng' })).toBeNull();
   });
   it('protects admin view for a customer', () => {
     providers(<RequireAuth admin><span>secret admin</span></RequireAuth>, { user: { ...user, role: 'customer' } });
@@ -75,6 +75,19 @@ describe('authentication and checkout UI', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Đăng nhập' }));
     await screen.findByRole('alert'); expect(signIn).toHaveBeenCalledWith('login', { email: 'a@example.com', password: 'wrong' });
   });
+  it('applies the available loyalty balance and sends it to the authoritative quote', async () => {
+    const quoted = { lines: [], shippingAddress: user.addresses[0], revenue: 100000, loyaltyDiscount: 1000, shippingFee: 30000, totalPaid: 129000, earnedPoints: 0, quoteHash: 'f'.repeat(64) };
+    const request = vi.fn(() => response(quoted));
+    vi.stubGlobal('fetch', request);
+    providers(<CheckoutPage />);
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Dùng điểm tối đa' }));
+    expect(screen.getByRole('status').textContent).toContain('1.000đ');
+    fireEvent.click(screen.getByRole('button', { name: 'Xem lại đơn hàng' }));
+    await screen.findByText('Kiểm tra trước khi thanh toán');
+    expect(JSON.parse(request.mock.calls[0][1].body).redeemPoints).toBe(1000);
+    expect(screen.getByText('-1.000đ')).toBeTruthy();
+  });
   it('reviews server quote and reuses idempotency key when payment response is lost', async () => {
     const quoted = { lines: [{ sku: 'SKU1', productName: 'CPU', variantName: 'Box', unitPrice: 100000, quantity: 1 }], shippingAddress: user.addresses[0], revenue: 100000, loyaltyDiscount: 0, shippingFee: 30000, totalPaid: 130000, earnedPoints: 1000, quoteHash: 'f'.repeat(64) };
     const fetchMock = vi.fn((path) => path.endsWith('/quote') ? response(quoted) : Promise.reject(new Error('Mất kết nối')));
@@ -82,9 +95,9 @@ describe('authentication and checkout UI', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }));
     fireEvent.click(screen.getByRole('button', { name: 'Xem lại đơn hàng' }));
     await screen.findByText('Kiểm tra trước khi thanh toán');
-    fireEvent.click(screen.getByRole('button', { name: 'Thanh toán mô phỏng' }));
-    await screen.findByText('Mất kết nối');
-    fireEvent.click(screen.getByRole('button', { name: 'Thanh toán mô phỏng' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Xác nhận đặt hàng' }));
+    await screen.findByText(/Kết nối bị gián đoạn/);
+    fireEvent.click(screen.getByRole('button', { name: 'Xác nhận đặt hàng' }));
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(3));
     expect(fetchMock.mock.calls[1][1].headers['Idempotency-Key']).toBe(fetchMock.mock.calls[2][1].headers['Idempotency-Key']);
   });

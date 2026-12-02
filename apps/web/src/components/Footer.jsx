@@ -13,7 +13,7 @@ export default function Footer() {
           </div>
           <div className="col-6 col-lg-2">
             <h3 className="footer-title">Tài khoản</h3>
-            <a href="/dang-nhap">Đăng nhập</a><a href="/dang-ky">Đăng ký</a><a href="/admin">Admin demo</a>
+            <a href="/dang-nhap">Đăng nhập</a><a href="/dang-ky">Đăng ký</a><a href="/admin">Quản trị</a>
           </div>
           <div className="col-lg-3">
             <h3 className="footer-title">Hỗ trợ</h3>
@@ -22,7 +22,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div className="footer-bottom">© 2026 HyperGear. Dự án môn Phát triển ứng dụng web với Node.js.</div>
+      <div className="footer-bottom">© 2026 HyperGear. Mọi quyền được bảo lưu.</div>
     </footer>
   );
 }

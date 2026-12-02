@@ -12,14 +12,14 @@ const normalizeQuestion = message => normalize(message).replace(/đ/g, 'd');
 
 const policies = [
   { label: 'Giỏ hàng', path: '/gio-hang', topic: { test: input => cartMention.test(input) && cartActions.test(input) }, text: 'Trên trang sản phẩm, chọn phiên bản và bấm Thêm vào giỏ. Vào Giỏ hàng để đổi số lượng hoặc xóa từng món. Giá và tồn kho được kiểm tra lại trước khi thanh toán.' },
-  { label: 'Thanh toán', path: '/thanh-toan', topic: /\b(thanh toan|checkout|tra tien|cod|chuyen khoan|cach mua hang|cach dat hang)\b/, text: 'Bạn có thể tạo giỏ khi chưa đăng nhập. Để thanh toán, hãy đăng nhập, chọn địa chỉ, kiểm tra báo giá rồi xác nhận. Thanh toán trên HyperGear là mô phỏng.' },
+  { label: 'Thanh toán', path: '/thanh-toan', topic: /\b(thanh toan|checkout|tra tien|cod|chuyen khoan|cach mua hang|cach dat hang)\b/, text: 'Bạn có thể tạo giỏ khi chưa đăng nhập. Để thanh toán, hãy đăng nhập, chọn địa chỉ, kiểm tra báo giá rồi xác nhận.' },
   { label: 'Giao hàng và địa chỉ', path: '/tai-khoan', topic: /\b(giao hang|van chuyen|phi ship|dia chi|tinh thanh)\b/, text: 'Phí giao hàng là 30.000đ tại TP.HCM và 50.000đ ở các tỉnh/thành khác. Trong tài khoản, bạn có thể lưu tối đa 3 địa chỉ và chọn một địa chỉ mặc định.' },
   { label: 'Điểm loyalty', path: '/tai-khoan', topic: /\b(loyalty|tich diem|doi diem|dung diem|voucher|coupon|ma giam gia|khuyen mai|diem cua toi|con bao nhieu diem)\b/, text: 'Mỗi 100.000đ tiền hàng tích 1.000 điểm, mỗi điểm đổi 1đ. Đơn có dùng điểm sẽ không tích điểm mới. HyperGear áp dụng giảm bằng điểm loyalty.' },
   { label: 'Quản lý tài khoản', path: '/tai-khoan', topic: /\b(tai khoan|dang nhap|dang ky|google|thong tin ca nhan)\b/, text: 'Bạn có thể đăng ký bằng email hoặc đăng nhập bằng Google khi cửa hàng đã cấu hình Google OAuth. Sau khi đăng nhập, mục Tài khoản cho phép xem hồ sơ và địa chỉ.' },
   { label: 'Khôi phục mật khẩu', path: '/quen-mat-khau', topic: /\b(quen mat khau|khoi phuc mat khau|dat lai mat khau)\b/, text: 'Mở Quên mật khẩu và nhập email tài khoản. Nếu email có tài khoản, hệ thống gửi liên kết dùng một lần, hiệu lực 15 phút.' },
   { label: 'Đổi mật khẩu', path: '/tai-khoan', topic: /\bdoi mat khau\b/, text: 'Đăng nhập, vào Tài khoản và chọn Đổi mật khẩu. Bạn cần mật khẩu hiện tại. Sau khi đổi thành công, các phiên cũ sẽ bị thu hồi.' },
   { label: 'Lịch sử đơn hàng', path: '/don-hang', topic: /\b(don hang|don cua toi|tracking|kiem tra don|theo doi don)\b/, text: 'Đăng nhập và mở Đơn hàng để xem lịch sử, chi tiết và trạng thái xử lý. Các trạng thái lần lượt là chờ xác nhận, đã xác nhận, đang giao và đã giao.' },
-  { label: 'Tìm linh kiện', path: '/san-pham', topic: /\b(tim kiem|bo loc|loc theo|loc gia|sap xep|xem san pham)\b/, text: 'Mở Sản phẩm để lọc theo danh mục, thương hiệu, giá và đánh giá. Vào trang chi tiết để chọn đúng SKU, xem thông số và tồn kho demo.' },
+  { label: 'Tìm linh kiện', path: '/san-pham', topic: /\b(tim kiem|bo loc|loc theo|loc gia|sap xep|xem san pham)\b/, text: 'Mở Sản phẩm để lọc theo danh mục, thương hiệu, giá và đánh giá. Vào trang chi tiết để chọn đúng SKU, xem thông số và tồn kho.' },
   { label: 'Hỗ trợ', path: '/#support', topic: /\b(bao hanh|doi tra|hoan tien|huy don|ho tro|lien he)\b/, text: 'Website chưa công bố điều kiện bảo hành, hoàn tiền, hủy đơn hoặc đổi trả theo từng trường hợp. Bạn có thể xem thông tin liên hệ ở mục Hỗ trợ.' },
 ];
 

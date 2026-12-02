@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: hypergear
+    name: hypergearstore
     runtime: node
     plan: free
     branch: feature/m3-m4-completion

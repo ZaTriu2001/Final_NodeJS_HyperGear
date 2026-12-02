@@ -58,7 +58,7 @@ export default function ProductPage() {
           <h2 className="option-title">Chọn phiên bản</h2>
           <div className="variant-options">{product.variants.map((item) => <button key={item.sku} className={variant.sku === item.sku ? 'active' : ''} disabled={item.stock === 0} onClick={() => { setSelectedSku(item.sku); setActiveImage(-1); }}><strong>{item.name}</strong><span>{formatVnd(item.price)}</span><small>{item.stock ? `Còn ${item.stock}` : 'Hết hàng'}</small></button>)}</div>
           <button ref={buy} className="btn btn-hyper btn-lg w-100 mt-4" disabled={!variant.stock || busy} onClick={addProduct}><i className="bi bi-bag-plus me-2" aria-hidden="true" />{!variant.stock ? 'Hết hàng' : purchaseState === 'pending' ? 'Đang thêm…' : purchaseState === 'error' ? 'Thử thêm lại' : 'Thêm vào giỏ hàng'}</button>
-          <div className="stock-note"><i className="bi bi-check-circle-fill" /> {product.marketUrl ? 'Giá tham khảo ngày ' + marketDate + ' · Tồn kho dùng cho demo.' : 'Tồn kho được quản lý độc lập theo từng phiên bản.'}</div>
+          <div className="stock-note"><i className="bi bi-check-circle-fill" /> {product.marketUrl ? 'Giá tham khảo ngày ' + marketDate : 'Tồn kho được quản lý độc lập theo từng phiên bản.'}</div>
         </div>
       </div></div>
       <section className="product-description"><div className="container"><div className="row g-5"><div className="col-lg-7"><h2>Thông tin sản phẩm</h2>{product.description.map((line, index) => <p key={index}>{line}</p>)}</div><div className="col-lg-5"><div className="account-card">

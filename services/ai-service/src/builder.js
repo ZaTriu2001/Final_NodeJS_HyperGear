@@ -115,9 +115,8 @@ export function buildPc(products, budget, purpose = 'gaming', preferences = {}) 
       : 'Catalog hiện thiếu linh kiện có đủ thông số, tồn kho hoặc khả năng tương thích cho các yêu cầu đã chọn.';
     return { available: false, budget, minimumTotal, minimumParts: minimum?.parts ?? [], message, parts: [] };
   }
-  const demo = best.parts.some(part => part.specs.demo !== false);
   const bundled = !best.parts.some(part => part.specs.role === 'cooler');
-  return { available: true, budget, purpose, total: best.total, remaining: budget-best.total, parts: best.parts, compatible: true, checks: ['Socket CPU/mainboard', 'Chuẩn và dung lượng RAM', 'Giao tiếp ổ cứng', 'Kích thước mainboard/GPU/tản nhiệt', 'Công suất nguồn và đầu cấp GPU đã khai báo', ...(bundled ? ['Sử dụng tản nhiệt kèm CPU'] : [])], warning: demo ? 'Thông số tương thích hiện là dữ liệu demo. Cần xác nhận model, BIOS, đầu cắm nguồn và thông số hãng trước khi lắp máy thực tế.' : 'Giá, tồn kho là dữ liệu demo. Đối chiếu BIOS, bộ nhớ QVL và khoảng trống dây cáp trước khi lắp thực tế.' };
+  return { available: true, budget, purpose, total: best.total, remaining: budget-best.total, parts: best.parts, compatible: true, checks: ['Socket CPU/mainboard', 'Chuẩn và dung lượng RAM', 'Giao tiếp ổ cứng', 'Kích thước mainboard/GPU/tản nhiệt', 'Công suất nguồn và đầu cấp GPU đã khai báo', ...(bundled ? ['Sử dụng tản nhiệt kèm CPU'] : [])], warning: 'Đối chiếu BIOS, bộ nhớ QVL và khoảng trống dây cáp trước khi lắp.' };
 }
 
 const optionPart = ({ id, slug, name, specs, variant, quantity }) =>
