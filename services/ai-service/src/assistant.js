@@ -159,6 +159,14 @@ function plansFor(products, needs, priorPlans) {
 }
 
 async function respond(message, needs, history, photo, signal, mode, context = {}) {
+  const accountAction = requestedAccountAction(message);
+  if (accountAction) return reply(context.user
+    ? (accountAction === 'password' ? 'Mở biểu mẫu bảo mật bên dưới để đổi mật khẩu. Không nhập mật khẩu vào tin nhắn. Sau khi đổi, bạn cần đăng nhập lại.' : 'Kiểm tra và chỉnh sửa thông tin bên dưới, sau đó xác nhận lưu hồ sơ của bạn.')
+    : 'Bạn cần đăng nhập để thay đổi thông tin tài khoản.', {
+    accountAction: context.user ? accountAction : undefined, privateContext: true,
+    ...(accountAction === 'password' && context.user && { siteLinks: [{ label: 'Khôi phục mật khẩu qua email', path: '/quen-mat-khau' }] }),
+    ...(!context.user && { siteLinks: [{ label: 'Đăng nhập', path: '/dang-nhap' }] }),
+  });
   if (mode === 'cart') {
     const cart = await cartContext(context.user, context.guestCart);
     const compatibility = /\b(tuong thich|lap|ghep|linh kien nay|hop voi nhau|cau hinh)\b/.test(clean(message));
@@ -209,6 +217,16 @@ async function respond(message, needs, history, photo, signal, mode, context = {
   return reply(explanation.aiAvailable ? explanation.text : fallback, { sources, comparison, notice: explanation.error });
 }
 
+// Account operations use first-party authenticated APIs. Never send credentials to the model.
+export function requestedAccountAction(message) {
+  const value = clean(message);
+  if (/\b(mat khau|password)\b/.test(value)) return 'password';
+  if (/\b(doi|sua|cap nhat|thay doi|dat lai)\b/.test(value)) {
+    if (/\b(mat khau|password)\b/.test(value)) return 'password';
+    if (/\b(ho so|thong tin|ho ten|ten|so dien thoai|sdt)\b/.test(value)) return 'profile';
+  }
+}
+
 function validatedPhoto(photo) {
   if (!photo) return;
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(photo.mimeType) || typeof photo.data !== 'string' ||
@@ -251,7 +269,8 @@ export function installAssistant(app) {
   });
   app.post('/assistant', sessionOwner, rateLimit(100), async (req, res) => {
     const message = text(req.body.message, 'Câu hỏi', 2, 1000);
-    const photo = validatedPhoto(req.body.photo);
+    const accountAction = requestedAccountAction(message);
+    const photo = accountAction ? undefined : validatedPhoto(req.body.photo);
     const now = new Date();
     await AssistantSession.deleteOne({ _id: req.chatOwner, expiresAt: { $lte: now } });
     const session = await AssistantSession.findOneAndUpdate({ _id: req.chatOwner }, {
@@ -271,7 +290,8 @@ export function installAssistant(app) {
       user: req.user, guestCart: req.body.cart, productSlug: req.body.productSlug,
     });
     if (controller.signal.aborted) return;
-    const messages = [...session.messages, { role: 'user', text: message, hasPhoto: Boolean(photo), privateContext: Boolean(answer.privateContext) }, answer].slice(-24);
+    const safeMessage = accountAction ? (accountAction === 'password' ? 'Yêu cầu đổi mật khẩu bằng biểu mẫu bảo mật.' : 'Yêu cầu cập nhật hồ sơ tài khoản.') : message;
+    const messages = [...session.messages, { role: 'user', text: safeMessage, hasPhoto: Boolean(photo), privateContext: Boolean(answer.privateContext) }, answer].slice(-24);
     const saved = await AssistantSession.updateOne({ _id: req.chatOwner, revision: session.revision, expiresAt: { $eq: session.expiresAt, $gt: new Date() } }, {
       $set: { messages, needs }, $inc: { revision: 1 },
     });

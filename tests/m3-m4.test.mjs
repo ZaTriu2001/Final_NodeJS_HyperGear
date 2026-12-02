@@ -135,3 +135,23 @@ test('Redis adapter broadcasts review updates between two catalog instances', {s
   let healthy=false;for(let i=0;i<60;i++){try{if((await fetch('http://127.0.0.1:'+port+'/healthz')).ok){healthy=true;break;}}catch{}await delay(100);}assert(healthy);await delay(500);
   const socket=io('http://127.0.0.1:'+port,{transports:['websocket'],reconnection:false});try{await once(socket,'connect');await new Promise((resolve,reject)=>socket.timeout(3000).emit('join-product',product.id,(error,data)=>error?reject(error):resolve(data)));const event=once(socket,'reviews:changed',{signal:AbortSignal.timeout(8000)});await guest('catalog','/products/'+product.id+'/comments','POST',{author:'Realtime guest',content:'Đây là bình luận realtime qua hai instance.'});assert.equal((await event)[0].productId,product.id);}finally{socket.disconnect();}
 });
+
+test('Hyper Bot account actions keep credentials out of history and require authenticated first-party confirmation', async () => {
+  const shopper=client(stack.urls);
+  const email='bot-account-'+randomUUID()+'@example.com';
+  assert.equal((await shopper('auth','/register','POST',registration(email))).status,201);
+  const ask=async (who,message)=>(await who('ai','/assistant','POST',{message})).data.messages.at(-1);
+  assert.equal((await ask(guest,'Đổi mật khẩu giúp tôi')).accountAction,undefined);
+  const profile=await ask(shopper,'Sửa thông tin hồ sơ của tôi');
+  assert.equal(profile.accountAction,'profile');assert.equal(profile.privateContext,true);
+  assert.equal((await shopper('auth','/me')).data.user.fullName,'Khách M3');
+  assert.equal((await shopper('auth','/me','PATCH',{fullName:'Khách Hyper Bot',phone:'0901234567'})).status,200);
+  const secret='SecretMustNotBePersisted@2026';
+  assert.equal((await ask(shopper,'Đổi mật khẩu mới là '+secret)).accountAction,'password');
+  assert(!JSON.stringify((await shopper('ai','/assistant')).data).includes(secret));
+  assert.equal((await shopper('auth','/password','POST',{currentPassword:'Incorrect@2026',password:secret,confirmPassword:secret})).status,400);
+  assert.equal((await shopper('auth','/password','POST',{currentPassword:'Testing@2026',password:secret,confirmPassword:secret})).status,200);
+  assert.equal((await shopper('auth','/me')).status,401);
+  assert.equal((await shopper('auth','/login','POST',{email,password:secret})).status,200);
+  assert.equal((await shopper('auth','/me')).data.user.fullName,'Khách Hyper Bot');
+});

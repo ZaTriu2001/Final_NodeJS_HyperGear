@@ -4,6 +4,7 @@ import { api, formatVnd } from '../lib/api';
 import { useAuth, useCart } from '../state/contexts';
 import { cartLine } from '../state/cart-utils';
 import BuildAlternatives from './BuildAlternatives';
+import BotAccountAction from './BotAccountAction';
 
 const samples = ['Kiểm tra tương thích các linh kiện trong giỏ hàng', 'Build thùng PC 25 triệu để chơi game và dùng AI Agent', 'Cách dùng điểm loyalty khi thanh toán?'];
 const welcomeKey = 'hypergear-bot-greeting';
@@ -166,6 +167,7 @@ export default function HyperBot({ visible, open, onOpen, onClose }) {
         </div>}
         {shown.map((message, index) => <article key={index} className={'bot-message ' + message.role}>
           <p className="pre-wrap">{message.text}</p>
+          {message === last && message.accountAction && <BotAccountAction key={identity + ':' + index} action={message.accountAction} />}
           {message.hasPhoto && <small>Đã gửi ảnh</small>}
           {message.questions?.map(question => <div key={question.label}><p>{question.label}</p>
             {message === last && <div className="bot-chips">{question.choices.map(choice => <button key={choice} disabled={busy} onClick={() => send(choice)}>{choice}</button>)}</div>}
