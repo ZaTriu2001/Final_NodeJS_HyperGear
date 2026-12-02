@@ -69,7 +69,9 @@ try {
     ['auth-service', 3001], ['catalog-service', 3002], ['order-service', 3003], ['ai-service', 3005],
   ];
   for (const [name, port] of internal) service('services/' + name + '/src/index.js', port);
-  if (env.RABBITMQ_URL && env.SMTP_HOST) {
+  if (env.BREVO_API_KEY && env.EMAIL_FROM && env.EMAIL_DELIVERY_START_AT) {
+    service('services/notification-service/src/hosted.js', 3006);
+  } else if (env.RABBITMQ_URL && env.SMTP_HOST) {
     service('services/notification-service/src/index.js', 3006);
   }
   await Promise.all(internal.map(([, port]) => waitForService(port)));
