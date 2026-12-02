@@ -36,7 +36,12 @@ const services = [
 ];
 
 services.forEach(([route, target]) => {
-  app.use(route, createProxyMiddleware({ target, changeOrigin: true, xfwd: true }));
+  app.use(route, createProxyMiddleware({ target, changeOrigin: true, xfwd: true,
+    on: { error: (_error, _request, response) => {
+      if (!response.headersSent) response.writeHead(503, { 'Content-Type': 'application/json; charset=utf-8' });
+      response.end(JSON.stringify({ message: 'Dịch vụ đang kết nối lại. Vui lòng thử lại sau ít phút.' }));
+    } },
+  }));
 });
 
 if (hosted) {
