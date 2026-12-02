@@ -4,7 +4,7 @@ export function providerConfigured() {
 export async function providerRequest(payload,{signal}={}) {
   const model=process.env.GEMINI_MODEL??'gemini-flash-lite-latest';
   if(!/^[a-zA-Z0-9._-]+$/.test(model))throw new Error('Invalid model');
-  const timeout=AbortSignal.timeout(35000),abort=signal?AbortSignal.any([timeout,signal]):timeout;
+  const timeout=AbortSignal.timeout(process.env.GEMINI_RELAY_URL?85000:35000),abort=signal?AbortSignal.any([timeout,signal]):timeout;
   if(process.env.GEMINI_RELAY_URL&&process.env.GEMINI_RELAY_SECRET){
     const url=new URL(process.env.GEMINI_RELAY_URL);
     if(url.protocol!=='https:'||url.username||url.password)throw new Error('Invalid relay origin');
