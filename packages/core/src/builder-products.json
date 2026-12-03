@@ -1,0 +1,982 @@
+{
+  "products": [
+    {
+      "slug": "vn-1742ae62f54f58",
+      "name": "Card màn hình MSI GeForce RTX 5060 Shadow 2X OC 8GB",
+      "brand": "MSI",
+      "category": "GPU",
+      "price": 13990000,
+      "images": [
+        "/products/market/vn-1742ae62f54f58-1.webp",
+        "/products/market/vn-1742ae62f54f58-2.webp",
+        "/products/market/vn-1742ae62f54f58-3.webp"
+      ],
+      "marketUrl": "https://gearvn.com/products/card-man-hinh-msi-geforce-rtx-5060-shadow-2x-oc-8gb",
+      "marketSku": "VGA-MSI-RTX5060-SHADOW-OC-8GB",
+      "observedAt": "2026-11-30",
+      "facts": [
+        [
+          "Xung nhịp GPU Base",
+          "2527 Mhz"
+        ],
+        [
+          "Xung nhịp GPU Boost",
+          "2535 Mhz"
+        ],
+        [
+          "Bộ nhớ (VRAM)",
+          "8 GB"
+        ],
+        [
+          "Bus bộ nhớ",
+          "128 b"
+        ],
+        [
+          "TDP",
+          "115 w"
+        ],
+        [
+          "VRAM (GB)",
+          "8"
+        ],
+        [
+          "Nguồn tối thiểu (W)",
+          "550"
+        ]
+      ],
+      "specSource": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-8G-SHADOW-2X-OC/Specification",
+      "compatibility": {
+        "role": "gpu",
+        "power": 145,
+        "lengthMm": 197,
+        "vramGb": 8,
+        "score": 60,
+        "minimumPsu": 550,
+        "connector": "pcie8"
+      }
+    },
+    {
+      "slug": "vn-8dfdcf1bd71310",
+      "name": "Card màn hình Zotac GeForce RTX 5060 Ti 16GB Twin Edge OC",
+      "brand": "ZOTAC",
+      "category": "GPU",
+      "price": 19990000,
+      "images": [
+        "/products/market/vn-8dfdcf1bd71310-1.webp",
+        "/products/market/vn-8dfdcf1bd71310-2.webp",
+        "/products/market/vn-8dfdcf1bd71310-3.webp"
+      ],
+      "marketUrl": "https://gearvn.com/products/card-man-hinh-zotac-geforce-rtx-5060-ti-16gb-twin-edge-oc-1",
+      "marketSku": "VGA-ZOT-RTX5060TI-TWIN-EDGE-OC-16GB",
+      "observedAt": "2026-11-30",
+      "facts": [
+        [
+          "Số nhân CUDA Cores (NVIDIA)",
+          "4608 nhân"
+        ],
+        [
+          "Xung nhịp GPU Boost",
+          "2602 Mhz"
+        ],
+        [
+          "Bộ nhớ (VRAM)",
+          "16 GB"
+        ],
+        [
+          "Bus bộ nhớ",
+          "128 b"
+        ],
+        [
+          "TDP",
+          "180 w"
+        ],
+        [
+          "VRAM (GB)",
+          "16"
+        ],
+        [
+          "Nguồn tối thiểu (W)",
+          "600"
+        ]
+      ],
+      "specSource": "https://www.zotac.com/download/mediadrivers/External/Catalog/zotac-gaming-50-series-gpu-catalog.pdf",
+      "compatibility": {
+        "role": "gpu",
+        "power": 180,
+        "lengthMm": 220.5,
+        "vramGb": 16,
+        "score": 78,
+        "minimumPsu": 600,
+        "connector": "pcie8"
+      }
+    },
+    {
+      "slug": "vn-12c3fbc18dd820",
+      "name": "Bộ vi xử lý AMD Ryzen 5 5500 / 3.6GHz Boost 4.2GHz / 6 nhân 12 luồng / 16MB / AM4",
+      "brand": "AMD",
+      "category": "CPU",
+      "price": 2690000,
+      "images": [
+        "/products/market/vn-12c3fbc18dd820-1.webp",
+        "/products/market/vn-12c3fbc18dd820-2.webp"
+      ],
+      "marketUrl": "https://gearvn.com/products/amd-ryzen-5-5500",
+      "marketSku": "CPU-AMD-RYZ-5-5500",
+      "observedAt": "2026-11-30",
+      "facts": [
+        [
+          "Kiến trúc",
+          "Zen 3"
+        ],
+        [
+          "Socket",
+          "AM4"
+        ],
+        [
+          "Số nhân",
+          "6 cores"
+        ],
+        [
+          "Số luồng",
+          "12 threads"
+        ],
+        [
+          "Hỗ trợ loại RAM",
+          "DDR4"
+        ],
+        [
+          "TDP (Điện năng tiêu thụ)",
+          "65 w"
+        ],
+        [
+          "Tản nhiệt",
+          "AMD Wraith Stealth kèm hộp"
+        ]
+      ],
+      "specSource": "https://gearvn.com/blogs/danh-gia-tu-van/build-pc-25-trieu",
+      "compatibility": {
+        "role": "cpu",
+        "socket": "AM4",
+        "power": 65,
+        "score": 58,
+        "integratedGraphics": false,
+        "bundledCooler": true
+      }
+    },
+    {
+      "slug": "vn-1855492618eb0c",
+      "name": "Bộ vi xử lý AMD Ryzen 5 7600 / 3.8GHz Boost 5.1GHz / 6 nhân 12 luồng / 38MB / AM5",
+      "brand": "AMD",
+      "category": "CPU",
+      "price": 5790000,
+      "images": [
+        "/products/market/vn-1855492618eb0c-1.webp",
+        "/products/market/vn-1855492618eb0c-2.webp",
+        "/products/market/vn-1855492618eb0c-3.webp"
+      ],
+      "marketUrl": "https://gearvn.com/products/amd-ryzen-5-7600",
+      "marketSku": "CPU-AMD-RYZ-5-7600",
+      "observedAt": "2026-11-30",
+      "facts": [
+        [
+          "Kiến trúc",
+          "Zen 4"
+        ],
+        [
+          "Socket",
+          "AM5"
+        ],
+        [
+          "Số nhân",
+          "6 cores"
+        ],
+        [
+          "Số luồng",
+          "12 threads"
+        ],
+        [
+          "Hỗ trợ loại RAM",
+          "DDR5"
+        ],
+        [
+          "TDP (Điện năng tiêu thụ)",
+          "65 w"
+        ],
+        [
+          "Tản nhiệt",
+          "AMD Wraith Stealth kèm hộp"
+        ]
+      ],
+      "specSource": "https://gearvn.com/blogs/danh-gia-tu-van/build-pc-20-trieu",
+      "compatibility": {
+        "role": "cpu",
+        "socket": "AM5",
+        "power": 88,
+        "score": 72,
+        "integratedGraphics": true,
+        "bundledCooler": true
+      }
+    },
+    {
+      "slug": "vn-c2a1220767247c",
+      "name": "Bộ vi xử lý Intel Core i5 14400F / Turbo up to 4.7GHz / 10 Nhân 16 Luồng / 20MB / LGA 1700 (Tray)",
+      "brand": "Intel",
+      "category": "CPU",
+      "price": 3990000,
+      "images": [
+        "/products/market/vn-c2a1220767247c-1.webp"
+      ],
+      "marketUrl": "https://gearvn.com/products/bo-vi-xu-ly-intel-core-i5-14400f-turbo-up-to-4-7ghz-10-nhan-16-luong-20mb-lga-1700-tray",
+      "marketSku": "CPU-INT-I5-14400F-TRAY",
+      "observedAt": "2026-11-30",
+      "facts": [
+        [
+          "Kiến trúc",
+          "Raptor Lake"
+        ],
+        [
+          "Socket",
+          "LGA 1700"
+        ],
+        [
+          "Số nhân",
+          "10 cores"
+        ],
+        [
+          "Số luồng",
+          "16 threads"
+        ],
+        [
+          "Hỗ trợ loại RAM",
+          "DDR5, DDR4"
+        ],
+        [
+          "TDP (Điện năng tiêu thụ)",
+          "65 w"
+        ]
+      ],
+      "specSource": "https://gearvn.com/blogs/danh-gia-tu-van/build-pc-30-trieu",
+      "compatibility": {
+        "role": "cpu",
+        "socket": "LGA1700",
+        "power": 148,
+        "score": 75,
+        "integratedGraphics": false
+      }
+    },
+    {
+      "slug": "vn-5ba2287b7f5d45",
+      "name": "Bo Mạch Chủ Gigabyte A520M-K V2",
+      "brand": "GIGABYTE",
+      "category": "Mainboard",
+      "price": 1590000,
+      "images": [
+        "/products/market/vn-5ba2287b7f5d45-1.webp",
+        "/products/market/vn-5ba2287b7f5d45-2.webp",
+        "/products/market/vn-5ba2287b7f5d45-3.webp"
+      ],
+      "marketUrl": "https://gearvn.com/products/bo-mach-chu-gigabyte-a520m-k-v2",
+      "marketSku": "MB-GIG-A520M-K-V2",
+      "observedAt": "2026-11-30",
+      "facts": [
+        [
+          "Mã sản phẩm",
+          "MB-GIG-A520M-K-V2"
+        ],
+        [
+          "Socket",
+          "AM4"
+        ],
+        [
+          "Chuẩn RAM",
+          "DDR4"
+        ]
+      ],
+      "specSource": "https://gearvn.com/blogs/danh-gia-tu-van/build-pc-25-trieu",
+      "compatibility": {
+        "role": "mainboard",
+        "socket": "AM4",
+        "memoryType": "DDR4",
+        "maxMemoryGb": 64,
+        "formFactor": "mATX",
+        "storageInterfaces": [
+          "NVMe"
+        ],
+        "supportedCpuSlugs": [
+          "vn-12c3fbc18dd820"
+        ]
+      }
+    },
+    {
+      "slug": "vn-54132c60b1e8e9",
+      "name": "Bo mạch chủ MSI PRO A620AM-B EVO (DDR5)",
+      "brand": "MSI",
+      "category": "Mainboard",
+      "price": 2290000,
+      "images": [
+        "/products/market/vn-54132c60b1e8e9-1.webp",
+        "/products/market/vn-54132c60b1e8e9-2.webp",
+        "/products/market/vn-54132c60b1e8e9-3.webp"
+      ],
+      "marketUrl": "https://gearvn.com/products/bo-mach-chu-msi-pro-a620am-b-evo-ddr5",
+      "marketSku": "MB-MSI-A620AM-B-PRO-EVO-D5",
+      "observedAt": "2026-11-30",
+      "facts": [
+        [
+          "Mã sản phẩm",
+          "MB-MSI-A620AM-B-PRO-EVO-D5"
+        ],
+        [
+          "Socket",
+          "AM5"
+        ],
+        [
+          "Chuẩn RAM",
+          "DDR5"
+        ]
+      ],
+      "specSource": "https://gearvn.com/blogs/danh-gia-tu-van/build-pc-20-trieu",
+      "compatibility": {
+        "role": "mainboard",
+        "socket": "AM5",
+        "memoryType": "DDR5",
+        "maxMemoryGb": 128,
+        "formFactor": "mATX",
+        "storageInterfaces": [
+          "NVMe"
+        ],
+        "supportedCpuSlugs": [
+          "vn-1855492618eb0c"
+        ]
+      }
+    },
+    {
+      "slug": "vn-b6463baca33690",
+      "name": "Bo mạch chủ GIGABYTE H610M-H V3 (DDR4)",
+      "brand": "GIGABYTE",
+      "category": "Mainboard",
+      "price": 1790000,
+      "images": [
+        "/products/market/vn-b6463baca33690-1.webp",
+        "/products/market/vn-b6463baca33690-2.webp",
+        "/products/market/vn-b6463baca33690-3.webp"
+      ],
+      "marketUrl": "https://gearvn.com/products/bo-mach-chu-gigabyte-h610m-h-v3-ddr4",
+      "marketSku": "MB-GIG-H610M-H-V3-D4",
+      "observedAt": "2026-11-30",
+      "facts": [
+        [
+          "Kiểu RAM hỗ trợ",
+          "DDR4"
+        ],
+        [
+          "Socket",
+          "LGA 1700"
+        ],
+        [
+          "Kích thước",
+          "Micro ATX"
+        ],
+        [
+          "Số khe M.2",
+          "1 khe"
+        ],
+        [
+          "CPU hỗ trợ",
+          "Intel Core Gen 12, Intel Core Gen 13, Intel Core Gen 14"
+        ],
+        [
+          "Chipset",
+          "Intel H610"
+        ],
+        [
+          "Khe RAM tối đa",
+          "2 khe"
+        ],
+        [
+          "Chuẩn RAM",
+          "DDR4"
+        ]
+      ],
+      "specSource": "https://gearvn.com/blogs/danh-gia-tu-van/build-pc-30-trieu",
+      "compatibility": {
+        "role": "mainboard",
+        "socket": "LGA1700",
+        "memoryType": "DDR4",
+        "maxMemoryGb": 64,
+        "formFactor": "mATX",
+        "storageInterfaces": [
+          "NVMe"
+        ],
+        "supportedCpuSlugs": [
+          "vn-c2a1220767247c"
+        ]
+      }
+    },
+    {
+      "slug": "vn-dea5d1b3e38fa1",
+      "name": "Ram SSTC 16GB DDR4 3200MHz (U3200A-C22-16GB)",
+      "brand": "SSTC",
+      "category": "RAM",
+      "price": 2990000,
+      "images": [
+        "/products/market/vn-dea5d1b3e38fa1-1.webp",
+        "/products/market/vn-dea5d1b3e38fa1-2.webp"
+      ],
+      "marketUrl": "https://gearvn.com/products/ram-sstc-16gb-ddr4-3200mhz-u3200a-c22-16gb",
+      "marketSku": "RAM-SSTC-U3200A-16GB-D4",
+      "observedAt": "2026-11-30",
+      "facts": [
+        [
+          "Mã sản phẩm",
+          "RAM-SSTC-U3200A-16GB-D4"
+        ],
+        [
+          "Chuẩn RAM",
+          "DDR4"
+        ],
+        [
+          "Dung lượng (GB)",
+          "16"
+        ]
+      ],
+      "specSource": "https://gearvn.com/blogs/danh-gia-tu-van/build-pc-25-trieu",
+      "compatibility": {
+        "role": "ram",
+        "memoryType": "DDR4",
+        "capacityGb": 16
+      }
+    },
+    {
+      "slug": "vn-c220f4853690b1",
+      "name": "Ổ Cứng SSD SSTC M2 NVME Gen3x4 Max III 256GB",
+      "brand": "SSTC",
+      "category": "SSD",
+      "price": 1590000,
+      "images": [
+        "/products/market/vn-c220f4853690b1-1.webp",
+        "/products/market/vn-c220f4853690b1-2.webp"
+      ],
+      "marketUrl": "https://gearvn.com/products/o-cung-ssd-sstc-m2-nvme-gen3x4-max-iii-256gb",
+      "marketSku": "SSD-SSTC-M2-MAXIII-PCIE-256GB",
+      "observedAt": "2026-11-30",
+      "facts": [
+        [
+          "Mã sản phẩm",
+          "SSD-SSTC-M2-MAXIII-PCIE-256GB"
+        ],
+        [
+          "Dung lượng (GB)",
+          "256"
+        ]
+      ],
+      "specSource": "https://gearvn.com/blogs/danh-gia-tu-van/build-pc-25-trieu",
+      "compatibility": {
+        "role": "storage",
+        "storageInterface": "NVMe",
+        "capacityGb": 256
+      }
+    },
+    {
+      "slug": "vn-15c28174686d00",
+      "name": "Ổ Cứng SSD SSTC Oceanic Whitetip E130 512GB M.2 2280 PCIe NVMe (Gen 3x4)",
+      "brand": "SSTC",
+      "category": "SSD",
+      "price": 2290000,
+      "images": [
+        "/products/market/vn-15c28174686d00-1.webp",
+        "/products/market/vn-15c28174686d00-2.webp"
+      ],
+      "marketUrl": "https://gearvn.com/products/o-cung-ssd-sstc-oceanic-whitetip-e130-512gb-m-2-2280-pcie-nvme-gen-3x4",
+      "marketSku": "SSD-SSTC-OCE-WHI-E130-512GB-M2-GEN3",
+      "observedAt": "2026-11-30",
+      "facts": [
+        [
+          "Mã sản phẩm",
+          "SSD-SSTC-OCE-WHI-E130-512GB-M2-GEN3"
+        ],
+        [
+          "Dung lượng (GB)",
+          "512"
+        ]
+      ],
+      "specSource": "https://gearvn.com/blogs/danh-gia-tu-van/build-pc-25-trieu",
+      "compatibility": {
+        "role": "storage",
+        "storageInterface": "NVMe",
+        "capacityGb": 512
+      }
+    },
+    {
+      "slug": "vn-7ccdeacdc5a4bc",
+      "name": "Ổ cứng SSD Samsung 990 EVO Plus 1TB M.2 PCIe Gen4 NVMe (MZ-V9S1T0BW)",
+      "brand": "Samsung",
+      "category": "SSD",
+      "price": 7190000,
+      "images": [
+        "/products/market/vn-7ccdeacdc5a4bc-1.webp",
+        "/products/market/vn-7ccdeacdc5a4bc-2.webp",
+        "/products/market/vn-7ccdeacdc5a4bc-3.webp"
+      ],
+      "marketUrl": "https://gearvn.com/products/o-cung-ssd-samsung-990-evo-plus-mz-v9s1t0bw",
+      "marketSku": "SSD-SAM-990-EVO-PLUS-M2-NVME-1TB",
+      "observedAt": "2026-11-30",
+      "facts": [
+        [
+          "Dung lượng ổ cứng",
+          "1000 GB"
+        ],
+        [
+          "Loại SSD",
+          "SSD NVMe PCIe Gen5"
+        ],
+        [
+          "Chuẩn giao tiếp",
+          "NVMe PCIe Gen 4.0 x4"
+        ],
+        [
+          "Tốc độ ghi",
+          "6300 MB/s"
+        ],
+        [
+          "Loại chip nhớ",
+          "3D TLC NAND"
+        ],
+        [
+          "Dung lượng (GB)",
+          "1000"
+        ]
+      ],
+      "specSource": "https://gearvn.com/blogs/danh-gia-tu-van/build-pc-30-trieu",
+      "compatibility": {
+        "role": "storage",
+        "storageInterface": "NVMe",
+        "capacityGb": 1000
+      }
+    },
+    {
+      "slug": "vn-99902129b64b72",
+      "name": "Card màn hình Zotac GeForce RTX 5060 Twin Edge Plus 8GB",
+      "brand": "ZOTAC",
+      "category": "GPU",
+      "price": 15490000,
+      "images": [
+        "/products/market/vn-99902129b64b72-1.webp",
+        "/products/market/vn-99902129b64b72-2.webp",
+        "/products/market/vn-99902129b64b72-3.webp"
+      ],
+      "marketUrl": "https://gearvn.com/products/card-man-hinh-zotac-geforce-rtx-5060-twin-edge-plus-8gb",
+      "marketSku": "VGA-ZOT-RTX5060-TWIN-EDGE-PLUS-8GB",
+      "observedAt": "2026-11-30",
+      "facts": [
+        [
+          "Mã sản phẩm",
+          "VGA-ZOT-RTX5060-TWIN-EDGE-PLUS-8GB"
+        ],
+        [
+          "VRAM (GB)",
+          "8"
+        ],
+        [
+          "Nguồn tối thiểu (W)",
+          "550"
+        ]
+      ],
+      "specSource": "https://gearvn.com/blogs/danh-gia-tu-van/build-pc-25-trieu",
+      "compatibility": {
+        "role": "gpu",
+        "power": 145,
+        "lengthMm": 220.5,
+        "vramGb": 8,
+        "score": 60,
+        "minimumPsu": 550,
+        "connector": "pcie8"
+      }
+    },
+    {
+      "slug": "vn-787d71060601f1",
+      "name": "Card màn hình MSI GeForce RTX 5060 Ti Shadow 2X OC Plus 8GB",
+      "brand": "MSI",
+      "category": "GPU",
+      "price": 16990000,
+      "images": [
+        "/products/market/vn-787d71060601f1-1.webp",
+        "/products/market/vn-787d71060601f1-2.webp",
+        "/products/market/vn-787d71060601f1-3.webp"
+      ],
+      "marketUrl": "https://gearvn.com/products/card-man-hinh-msi-geforce-rtx-5060-ti-shadow-2x-oc-plus-8gb",
+      "marketSku": "VGA-MSI-RTX5060TI-SHADOW-2X-OC-PLUS-8GB",
+      "observedAt": "2026-11-30",
+      "facts": [
+        [
+          "Số nhân CUDA Cores (NVIDIA)",
+          "4608 nhân"
+        ],
+        [
+          "Xung nhịp GPU Base",
+          "2602 Mhz"
+        ],
+        [
+          "Xung nhịp GPU Boost",
+          "2617 Mhz"
+        ],
+        [
+          "Bộ nhớ (VRAM)",
+          "8 GB"
+        ],
+        [
+          "Bus bộ nhớ",
+          "128 b"
+        ],
+        [
+          "TDP",
+          "180 w"
+        ],
+        [
+          "VRAM (GB)",
+          "8"
+        ],
+        [
+          "Nguồn tối thiểu (W)",
+          "600"
+        ]
+      ],
+      "specSource": "https://gearvn.com/blogs/danh-gia-tu-van/build-pc-30-trieu",
+      "compatibility": {
+        "role": "gpu",
+        "power": 180,
+        "lengthMm": 226,
+        "vramGb": 8,
+        "score": 73,
+        "minimumPsu": 600,
+        "connector": "pcie8"
+      }
+    },
+    {
+      "slug": "vn-e63975ccde185b",
+      "name": "Nguồn máy tính Jetek Revolve B650 (650W)",
+      "brand": "Jetek",
+      "category": "Nguồn",
+      "price": 1090000,
+      "images": [
+        "/products/market/vn-e63975ccde185b-1.webp",
+        "/products/market/vn-e63975ccde185b-2.webp",
+        "/products/market/vn-e63975ccde185b-3.webp"
+      ],
+      "marketUrl": "https://gearvn.com/products/nguon-may-tinh-jetek-revolve-b650-650w-80-plus-bronze",
+      "marketSku": "PW-JETEK-REVOLVE-B650",
+      "observedAt": "2026-11-30",
+      "facts": [
+        [
+          "Mã sản phẩm",
+          "PW-JETEK-REVOLVE-B650"
+        ],
+        [
+          "Công suất (W)",
+          "650"
+        ]
+      ],
+      "specSource": "https://gearvn.com/blogs/danh-gia-tu-van/build-pc-30-trieu",
+      "compatibility": {
+        "role": "psu",
+        "wattage": 650,
+        "connectors": [
+          "pcie8"
+        ]
+      }
+    },
+    {
+      "slug": "vn-9706af7749058a",
+      "name": "Nguồn máy tính Corsair RM850e ATX 3.1 - 80 Plus Gold - Full Modular (850W) (CP-9020296-NA)",
+      "brand": "Corsair",
+      "category": "Nguồn",
+      "price": 2990000,
+      "images": [
+        "/products/market/vn-9706af7749058a-1.webp",
+        "/products/market/vn-9706af7749058a-2.webp",
+        "/products/market/vn-9706af7749058a-3.webp"
+      ],
+      "marketUrl": "https://gearvn.com/products/nguon-may-tinh-corsair-rm850e-atx-3-1-80-plus-gold-full-modular-850w-cp-9020296-na",
+      "marketSku": "PW-COR-RM850E-ATX31-80PLUS-GOLD",
+      "observedAt": "2026-11-30",
+      "facts": [
+        [
+          "Chuẩn chứng nhận",
+          "80 Plus Gold"
+        ],
+        [
+          "Chuẩn nguồn",
+          "ATX 3.1"
+        ],
+        [
+          "Công suất",
+          "850 w"
+        ],
+        [
+          "Kiểu dây nguồn",
+          "Non-Modular"
+        ],
+        [
+          "Loại modular",
+          "Full Modular"
+        ],
+        [
+          "Điện áp đầu vào",
+          "100-240"
+        ],
+        [
+          "Công suất (W)",
+          "850"
+        ]
+      ],
+      "specSource": "https://gearvn.com/blogs/danh-gia-tu-van/build-pc-40-50-trieu",
+      "compatibility": {
+        "role": "psu",
+        "wattage": 850,
+        "connectors": [
+          "pcie8",
+          "12v2x6"
+        ],
+        "lengthMm": 140
+      }
+    },
+    {
+      "slug": "vn-fd3b7fa16d9cb1",
+      "name": "Vỏ máy tính Zotac Gaming ALLOY MATX Black",
+      "brand": "ZOTAC",
+      "category": "Case",
+      "price": 890000,
+      "images": [
+        "/products/market/vn-fd3b7fa16d9cb1-1.webp",
+        "/products/market/vn-fd3b7fa16d9cb1-2.webp",
+        "/products/market/vn-fd3b7fa16d9cb1-3.webp"
+      ],
+      "marketUrl": "https://gearvn.com/products/vo-may-tinh-zotac-gaming-alloy-matx-black",
+      "marketSku": "VO-ZOTAC-GAMING-ALLOY-MATX-BLACK",
+      "observedAt": "2026-11-30",
+      "facts": [
+        [
+          "Hỗ trợ main",
+          "Mini-ITX, Micro-ATX"
+        ],
+        [
+          "Kích thước case",
+          "458 x 222 x 433 mm"
+        ],
+        [
+          "Màu sắc",
+          "Đen"
+        ],
+        [
+          "Chất liệu",
+          "Thép, Nhôm, Nhựa, Kính cường lực"
+        ],
+        [
+          "Hỗ trợ nguồn (PSU)",
+          "ATX PSU"
+        ],
+        [
+          "Hỗ trợ tản nhiệt nước (Radiator)",
+          "120, 140, 240, 280, 360 mm"
+        ]
+      ],
+      "specSource": "https://gearvn.com/blogs/danh-gia-tu-van/build-pc-30-trieu",
+      "compatibility": {
+        "role": "case",
+        "formFactors": [
+          "mATX",
+          "Mini-ITX"
+        ],
+        "maxGpuLengthMm": 412,
+        "maxCoolerHeightMm": 170,
+        "expansionSlots": 5,
+        "maxPsuLengthMm": 180,
+        "color": "den"
+      }
+    },
+    {
+      "slug": "vn-e93d001c254c07",
+      "name": "Tản nhiệt Cooler Master Hyper 212 Spectrum V3 ARGB",
+      "brand": "Cooler Master",
+      "category": "Tản nhiệt",
+      "price": 390000,
+      "images": [
+        "/products/market/vn-e93d001c254c07-1.webp",
+        "/products/market/vn-e93d001c254c07-2.webp",
+        "/products/market/vn-e93d001c254c07-3.webp"
+      ],
+      "marketUrl": "https://gearvn.com/products/tan-nhiet-cooler-master-hyper-212-spectrum-v3-argb",
+      "marketSku": "TN-CM-HYPER-212-ARGB-SPECTRUM-V3",
+      "observedAt": "2026-11-30",
+      "facts": [
+        [
+          "Loại sản phẩm",
+          "Tản nhiệt khí"
+        ],
+        [
+          "Số quạt",
+          "1"
+        ],
+        [
+          "LED",
+          "ARGB"
+        ],
+        [
+          "Kích thước quạt tản",
+          "120 mm"
+        ],
+        [
+          "Tốc độ quạt",
+          "650-1750 RPM ± 10%"
+        ],
+        [
+          "Màu sắc",
+          "Đen"
+        ]
+      ],
+      "specSource": "https://files.coolermaster.com/landing/tdp/block1/html/index.html",
+      "compatibility": {
+        "role": "cooler",
+        "sockets": [
+          "AM4",
+          "AM5",
+          "LGA1700",
+          "LGA1851"
+        ],
+        "coolingWatts": 200,
+        "heightMm": 152
+      }
+    }
+  ],
+  "specifications": {
+    "vn-240935c8de72c9": {
+      "role": "gpu",
+      "power": 250,
+      "lengthMm": 304.4,
+      "vramGb": 12,
+      "score": 90,
+      "minimumPsu": 650,
+      "connector": "12v2x6"
+    },
+    "vn-776c1c8dfa44f1": {
+      "role": "ram",
+      "memoryType": "DDR5",
+      "capacityGb": 16
+    },
+    "vn-05d71273d61c54": {
+      "role": "cpu",
+      "socket": "AM5",
+      "power": 162,
+      "score": 106,
+      "integratedGraphics": true,
+      "specSource": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9800x3D.html"
+    },
+    "vn-8422122cf0fbe9": {
+      "role": "mainboard",
+      "socket": "AM5",
+      "memoryType": "DDR5",
+      "formFactor": "ATX",
+      "maxMemoryGb": 256,
+      "storageInterfaces": [
+        "NVMe"
+      ],
+      "wifi": true,
+      "supportedCpuSlugs": [
+        "vn-05d71273d61c54",
+        "vn-1855492618eb0c"
+      ],
+      "specSource": "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-x870-a-gaming-wifi/spec/"
+    },
+    "vn-3306149e57d578": {
+      "role": "gpu",
+      "power": 300,
+      "lengthMm": 303.5,
+      "slots": 2.5,
+      "vramGb": 16,
+      "score": 108,
+      "minimumPsu": 750,
+      "connector": "12v2x6",
+      "specSource": "https://www.zotac.com/download/mediadrivers/External/GraphicsCard/5070Ti/Brochure/ZT-B50710J2-10P-brochure.pdf"
+    },
+    "vn-8576507fcff971": {
+      "role": "gpu",
+      "power": 360,
+      "lengthMm": 303.5,
+      "slots": 2.5,
+      "vramGb": 16,
+      "score": 132,
+      "minimumPsu": 850,
+      "connector": "12v2x6",
+      "specSource": "https://www.zotac.com/download/mediadrivers/External/GraphicsCard/5080/Brochure/ZT-B50800J2-10A-brochure.pdf"
+    },
+    "vn-e5b25a7efc8b14": {
+      "role": "gpu",
+      "power": 575,
+      "lengthMm": 357.6,
+      "slots": 3.8,
+      "vramGb": 32,
+      "score": 175,
+      "minimumPsu": 1000,
+      "connector": "12v2x6",
+      "requiresFullTower": true,
+      "specSource": "https://rog.asus.com/graphics-cards/graphics-cards/rog-astral/rog-astral-rtx5090-o32g-gaming/spec/"
+    },
+    "vn-4639985f2124b7": {
+      "role": "case",
+      "formFactors": [
+        "ATX",
+        "mATX",
+        "E-ATX",
+        "Mini-ITX"
+      ],
+      "maxGpuLengthMm": 460,
+      "maxCoolerHeightMm": 190,
+      "maxPsuLengthMm": 240,
+      "expansionSlots": 9,
+      "color": "den",
+      "fullTower": true,
+      "specSource": "https://rog.asus.com/cases/rog-hyperion-gr701-model/spec/"
+    },
+    "vn-71e77416c49ef5": {
+      "role": "case",
+      "formFactors": [
+        "ATX",
+        "mATX",
+        "E-ATX",
+        "Mini-ITX"
+      ],
+      "maxGpuLengthMm": 460,
+      "maxCoolerHeightMm": 190,
+      "maxPsuLengthMm": 240,
+      "expansionSlots": 9,
+      "color": "trang",
+      "fullTower": true,
+      "specSource": "https://rog.asus.com/cases/rog-hyperion-gr701-model/spec/"
+    },
+    "vn-527fe588e58730": {
+      "role": "psu",
+      "wattage": 1600,
+      "connectors": [
+        "12v2x6",
+        "pcie8"
+      ],
+      "lengthMm": 200,
+      "specSource": "https://rog.asus.com/power-supply-units/rog-thor/rog-thor-1600t3-gaming/spec/"
+    },
+    "vn-485ea37eaeadea": {
+      "role": "ram",
+      "memoryType": "DDR5",
+      "capacityGb": 32
+    },
+    "vn-0de9a7908a0a4b": {
+      "role": "ram",
+      "memoryType": "DDR5",
+      "capacityGb": 64
+    },
+    "vn-2b8735f91d6457": {
+      "role": "storage",
+      "storageInterface": "NVMe",
+      "capacityGb": 4000
+    }
+  }
+}

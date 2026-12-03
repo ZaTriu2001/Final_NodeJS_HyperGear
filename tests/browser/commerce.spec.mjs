@@ -16,6 +16,7 @@ test('storefront, responsive menu, filters and pagination', async ({ page }, tes
   await expect(page.locator('.product-card')).toHaveCount(12);
   await page.getByRole('button', { name: '2', exact: true }).click();
   await expect(page).toHaveURL(/page=2/);
+  if (testInfo.project.name === 'mobile') await page.getByRole('button', { name: 'Bộ lọc sản phẩm' }).click();
   await page.getByLabel('Danh mục', { exact: true }).selectOption('CPU');
   await page.getByLabel('Sắp xếp', { exact: true }).selectOption('price-asc');
   await expect(page).toHaveURL(/category=CPU/);
@@ -30,8 +31,9 @@ test('guest cart → registration → checkout → order persists after reload',
   await page.locator('.product-name').first().click();
   await expect(page.locator('.thumb-row img')).toHaveCount(3);
   await page.getByRole('button', { name: 'Thêm vào giỏ hàng', exact: true }).click();
-  await expect(page.getByRole('status')).toContainText('Đã cập nhật giỏ hàng');
-  await page.goto('/thanh-toan');
+  const drawer = page.getByRole('dialog', { name: 'Giỏ hàng · 1' });
+  await expect(drawer).toBeVisible();
+  await drawer.getByRole('link', { name: 'Đi đến thanh toán' }).click();
   await expect(page.getByRole('heading', { name: 'Đăng nhập để hoàn tất mua hàng' })).toBeVisible();
   await page.getByRole('link', { name: 'Tạo tài khoản', exact: true }).click();
   await page.getByLabel('Email', { exact: true }).fill('e2e-' + randomUUID() + '@example.com');

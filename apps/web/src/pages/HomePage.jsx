@@ -1,15 +1,28 @@
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useResource } from '../lib/useResource';
 import Pagination from '../components/Pagination';
 import Feedback from '../components/Feedback';
+import RecentProducts from '../components/RecentProducts';
 
 function ProductSection({ title, eyebrow, query = '', link = '/san-pham' }) {
   const [page, setPage] = useState(1);
+  const section = useRef(null);
+  useEffect(() => {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const element = section.current;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      element.classList.add('has-arrived');
+      observer.disconnect();
+    }, { threshold: .08 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
   const { data, loading, error } = useResource('/catalog/products?limit=4&page=' + page + '&' + query);
   return (
-    <section className="section-space">
+    <section className="section-space" ref={section}>
       <div className="container">
         <div className="section-heading">
           <div><span>{eyebrow}</span><h2>{title}</h2></div>
@@ -32,29 +45,21 @@ export default function HomePage() {
   return (
     <>
       <section className="hero-section">
+        <img className="hero-scene" src="/hypergear-hero.webp" alt="" fetchPriority="high" />
         <div className="hero-grid" />
         <div className="container position-relative">
           <div className="row align-items-center min-vh-hero">
-            <div className="col-lg-7 py-5">
-              <span className="hero-kicker"><i className="bi bi-lightning-charge-fill" /> BỨT PHÁ MỌI GIỚI HẠN</span>
-              <h1>Sức mạnh tối đa.<br /><em>Hiệu năng khác biệt.</em></h1>
-              <p>Khám phá máy tính và linh kiện chính hãng được tuyển chọn cho gaming, sáng tạo và công việc chuyên nghiệp.</p>
+            <div className="col-lg-7 py-5 hero-copy">
+              <span className="hero-kicker"><i className="bi bi-lightning-charge-fill" /> HYPERGEAR</span>
+              <h1>Lên cấu hình.<br /><em>Lên hạng.</em></h1>
+              <p>Linh kiện cho dàn máy chơi game, stream và sáng tạo. Chọn đúng phiên bản, kiểm tra tồn kho và đặt hàng ngay.</p>
               <div className="d-flex flex-wrap gap-3">
-                <Link className="btn btn-hyper" to="/san-pham">Khám phá sản phẩm <i className="bi bi-arrow-up-right" /></Link>
-                <a className="btn btn-ghost" href="#build-pc">Tư vấn Build PC</a>
+                <Link className="btn btn-hyper" to="/san-pham">Khám phá sản phẩm</Link>
+                <button type="button" className="btn btn-ghost" onClick={() => window.dispatchEvent(new Event('hypergear:open-bot'))}>Hỏi Hyper Bot</button>
               </div>
               <div className="hero-stats">
                 <div><strong>{facets?.total ?? '…'}</strong><span>Sản phẩm</span></div>
                 <div><strong>{categories.length || '…'}</strong><span>Danh mục</span></div>
-                <div><strong>24/7</strong><span>Đặt hàng trực tuyến</span></div>
-              </div>
-            </div>
-            <div className="col-lg-5 d-none d-lg-block">
-              <div className="hero-machine">
-                <div className="machine-glow" />
-                <img src="/products/gpu.svg" alt="Linh kiện máy tính hiệu năng cao" />
-                <div className="floating-card fc-one"><i className="bi bi-cpu" /><span>RTX READY<strong>Hiệu năng AI</strong></span></div>
-                <div className="floating-card fc-two"><i className="bi bi-thermometer-half" /><span>TẢN NHIỆT<strong>Ổn định dài lâu</strong></span></div>
               </div>
             </div>
           </div>
@@ -80,10 +85,10 @@ export default function HomePage() {
         <div className="container">
           <div className="row align-items-center g-4">
             <div className="col-lg-7">
-              <span className="hero-kicker">HYPERGEAR AI BUILDER</span>
-              <h2>Build PC đúng nhu cầu,<br />không lãng phí ngân sách.</h2>
-              <p>Trợ lý AI sẽ phân tích mục đích sử dụng, ngân sách và độ tương thích để đề xuất cấu hình phù hợp từ sản phẩm tại HyperGear.</p>
-              <button className="btn btn-light" disabled><i className="bi bi-stars me-2" />Sắp ra mắt</button>
+              <span className="hero-kicker">HYPER BOT</span>
+              <h2>Chọn từng linh kiện.<br />Tính cả cấu hình.</h2>
+              <p>Cho Hyper Bot biết ngân sách và nhu cầu. Hyper Bot sẽ hỏi thêm khi cần, rồi đối chiếu giá, tồn kho và thông số trong catalog.</p>
+              <Link className="btn btn-light" to="/build-pc">Tư vấn cấu hình với AI</Link>
             </div>
             <div className="col-lg-5"><div className="ai-orbit"><i className="bi bi-cpu-fill" /><span /><span /><span /></div></div>
           </div>
@@ -95,6 +100,7 @@ export default function HomePage() {
       <ProductSection title="Bộ vi xử lý CPU" eyebrow="KHAI PHÁ SỨC MẠNH" query="category=CPU" link="/san-pham?category=CPU" />
 
       <ProductSection title="Màn hình" eyebrow="KHÔNG GIAN HIỂN THỊ" query={"category=" + encodeURIComponent("Màn hình")} link={"/san-pham?category=" + encodeURIComponent("Màn hình")} />
+      <RecentProducts />
       <section className="service-band">
         <div className="container"><div className="row g-4">
           {[

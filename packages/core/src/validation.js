@@ -19,6 +19,7 @@ export function password(value, confirmation) {
   return value;
 }
 export function address(value = {}) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) fail(400, 'Địa chỉ không hợp lệ.');
   return { recipient: text(value.recipient, 'Người nhận', 2, 100), phone: phone(value.phone),
     street: text(value.street, 'Số nhà / đường', 3), ward: text(value.ward, 'Phường / xã', 2, 100),
     province: text(value.province, 'Tỉnh / thành phố', 2, 100), note: typeof value.note === 'string' ? value.note.trim().slice(0, 300) : '',

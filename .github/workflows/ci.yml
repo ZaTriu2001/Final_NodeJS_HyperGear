@@ -21,15 +21,28 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run lint
       - run: npm test
+      - run: npm run test:unit
       - run: npm run build
       - run: npm run test:integration
         env:
           MONGOMS_DOWNLOAD_DIR: ${{ github.workspace }}/.local/mongodb-binaries
       - run: npm run demo:setup && docker compose config --quiet
       - name: Start full Docker stack
-        run: docker compose up -d --build --wait --wait-timeout 180
+        # Also exercise first-run JWT generation without a developer .env file.
+        run: docker compose --env-file /dev/null up -d --build --wait --wait-timeout 180
+        env:
+          CATALOG_MODE: fixture
       - name: Verify checkout and SMTP emails
         run: node scripts/smoke.mjs
+      - name: Verify admin, realtime, Elasticsearch and PC Builder
+        run: npm run test:m3-m4
+        env:
+          REDIS_URL: redis://127.0.0.1:6379
+          ELASTICSEARCH_URL: http://127.0.0.1:9200
+      - name: Verify Nginx balances gateways and sessions remain valid
+        run: node scripts/scaling-smoke.mjs
+      - name: Verify boundary and business logic regressions
+        run: npm run test:logic
       - name: Install Chromium for browser QA
         run: npx playwright install --with-deps chromium --only-shell
       - name: Verify desktop and mobile browser flows

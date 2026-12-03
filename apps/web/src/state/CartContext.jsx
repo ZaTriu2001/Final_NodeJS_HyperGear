@@ -59,7 +59,29 @@ export function CartProvider({ children }) {
     if (!current || current.variant.stock < quantity) throw new Error('Sản phẩm vừa hết hàng hoặc không đủ tồn kho.');
     return resolved;
   };
-  const addItem = (product, variant) => apply(() => update(product, variant, (items.find(item => item.key === product.id + ':' + variant.sku)?.quantity ?? 0) + 1));
+  async function addItem(product, variant) {
+    const added = await apply(() => update(product, variant, (items.find(item => item.key === product.id + ':' + variant.sku)?.quantity ?? 0) + 1));
+    if (added) window.dispatchEvent(new Event('hypergear:cart-added'));
+    return added;
+  }
+  const addBuild = parts => apply(async () => {
+    const lines = parts.map(part => ({ productId: part.id, sku: part.sku, price: part.price, quantity: part.quantity ?? 1 }));
+    if (userId) return (await api('/orders/cart/build', { method: 'POST', body: { lines } })).items;
+    const merged = new Map(items.map(item => [item.key, cartLine(item)]));
+    for (const part of lines) {
+      const key = part.productId + ':' + part.sku;
+      merged.set(key, { ...part, quantity: (merged.get(key)?.quantity ?? 0) + part.quantity });
+    }
+    const { items: resolved } = await api('/orders/cart/resolve', { method: 'POST', body: { lines: [...merged.values()] } });
+    for (const part of lines) {
+      const key = part.productId + ':' + part.sku;
+      const line = resolved.find(item => item.key === key);
+      if (!line || line.variant.price !== part.price || line.variant.stock < merged.get(key).quantity) {
+        throw new Error('Giá hoặc tồn kho cấu hình đã thay đổi.');
+      }
+    }
+    return resolved;
+  });
   const updateQuantity = (key, quantity) => apply(() => { const item = items.find(value => value.key === key); return update(item.product, item.variant, quantity); });
   const removeItem = key => apply(async () => {
     const item = items.find(value => value.key === key);
@@ -80,6 +102,6 @@ export function CartProvider({ children }) {
     } catch (error) { if (generation === epoch.current) setError(error.message); throw error; }
     finally { if (generation === epoch.current) setBusy(false); }
   };
-  return <CartContext.Provider value={{ items: owner === identity ? items : [], busy: pending, error, message, addItem, updateQuantity, removeItem, reload,
+  return <CartContext.Provider value={{ items: owner === identity ? items : [], busy: pending, error, message, addItem, addBuild, updateQuantity, removeItem, reload,
     count: items.reduce((sum, item) => sum + item.quantity, 0), subtotal: items.reduce((sum, item) => sum + item.variant.price * item.quantity, 0) }}>{children}</CartContext.Provider>;
 }

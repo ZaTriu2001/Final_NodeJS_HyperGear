@@ -13,8 +13,8 @@ export function cookies(request) {
     const i = value.indexOf('='); return [value.slice(0, i).trim(), value.slice(i + 1)];
   }));
 }
-export function appBase(service) {
-  const app = express(); app.disable('x-powered-by'); app.use(helmet()); app.use(express.json({ limit: '64kb' }));
+export function appBase(service, { jsonLimit = '64kb' } = {}) {
+  const app = express(); app.disable('x-powered-by'); app.use(helmet()); app.use(express.json({ limit: jsonLimit }));
   app.use((request, _response, next) => {
     if (!['GET', 'HEAD', 'OPTIONS'].includes(request.method)) {
       if (request.headers['x-hypergear-client'] !== 'web' || (request.headers.origin && request.headers.origin !== webOrigin)) return next(Object.assign(new Error('Yêu cầu không hợp lệ (CSRF).'), { status: 403 }));
@@ -67,4 +67,5 @@ export async function start(app, port) {
   await initModels(); app.use(errorHandler);
   const server = app.listen(port, process.env.HOST ?? '0.0.0.0', () => console.log(`Listening on ${port}`));
   process.once('SIGTERM', () => server.close(() => mongoose.disconnect().then(() => process.exit(0))));
+  return server;
 }

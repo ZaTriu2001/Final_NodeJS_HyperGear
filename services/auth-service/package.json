@@ -15,7 +15,7 @@
     "express": "latest",
     "helmet": "latest",
     "jsonwebtoken": "latest",
-    "mongoose": "latest",
+    "mongoose": "9.13.1",
     "@hypergear/core": "*",
     "google-auth-library": "^10.5.0"
   }
